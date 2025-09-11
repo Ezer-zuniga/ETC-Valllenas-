@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excavadoras - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <meta name="description" content="Alquiler de excavadoras en Cusco. Excavadoras CAT, Komatsu y más marcas líderes para proyectos de construcción y minería.">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="display-4">Excavadoras</h1>
+                    <p class="lead">Excavadoras de última generación para todo tipo de proyectos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="index.html">Maquinaria</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Excavadoras</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Equipment List -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label for="capacidad" class="form-label">Capacidad</label>
+                                    <select class="form-select" id="capacidad">
+                                        <option value="">Todas las capacidades</option>
+                                        <option value="20">20 toneladas</option>
+                                        <option value="30">30 toneladas</option>
+                                        <option value="40">40 toneladas</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="marca" class="form-label">Marca</label>
+                                    <select class="form-select" id="marca">
+                                        <option value="">Todas las marcas</option>
+                                        <option value="cat">Caterpillar</option>
+                                        <option value="komatsu">Komatsu</option>
+                                        <option value="hitachi">Hitachi</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="disponibilidad" class="form-label">Disponibilidad</label>
+                                    <select class="form-select" id="disponibilidad">
+                                        <option value="">Todas</option>
+                                        <option value="disponible">Disponible</option>
+                                        <option value="alquilada">Alquilada</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100">Filtrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Grid -->
+            <div class="row g-4">
+                <!-- Excavadora 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/excavadora-cat-320.jpg" class="card-img-top" alt="Excavadora CAT 320">
+                        <div class="card-body">
+                            <h5 class="card-title">Excavadora CAT 320</h5>
+                            <p class="card-text">Excavadora hidráulica de 20 toneladas, ideal para construcción y movimiento de tierras.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-weight me-2"></i> Peso: 20 toneladas</li>
+                                <li><i class="fas fa-ruler me-2"></i> Alcance máximo: 9.5m</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 20-25 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Disponible</span>
+                                <a href="detalle.html?id=exc-cat-320" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Excavadora 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/excavadora-komatsu-pc350.jpg" class="card-img-top" alt="Excavadora Komatsu PC350">
+                        <div class="card-body">
+                            <h5 class="card-title">Excavadora Komatsu PC350</h5>
+                            <p class="card-text">Excavadora hidráulica de 35 toneladas para proyectos de minería y construcción pesada.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-weight me-2"></i> Peso: 35 toneladas</li>
+                                <li><i class="fas fa-ruler me-2"></i> Alcance máximo: 11.5m</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 28-32 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">En mantenimiento</span>
+                                <a href="detalle.html?id=exc-komatsu-pc350" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Excavadora 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/excavadora-hitachi-zx470.jpg" class="card-img-top" alt="Excavadora Hitachi ZX470">
+                        <div class="card-body">
+                            <h5 class="card-title">Excavadora Hitachi ZX470</h5>
+                            <p class="card-text">Excavadora de gran capacidad para proyectos mineros y movimientos de tierra masivos.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-weight me-2"></i> Peso: 47 toneladas</li>
+                                <li><i class="fas fa-ruler me-2"></i> Alcance máximo: 12.5m</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 35-40 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Alquilada</span>
+                                <a href="detalle.html?id=exc-hitachi-zx470" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-5" aria-label="Navegación de páginas">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html>

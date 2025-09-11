@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargadores Frontales - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <meta name="description" content="Alquiler de cargadores frontales en Cusco. Cargadores CAT, Komatsu y más marcas para construcción y minería.">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="display-4">Cargadores Frontales</h1>
+                    <p class="lead">Cargadores de alta capacidad para proyectos de construcción y minería</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="index.html">Maquinaria</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Cargadores Frontales</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Equipment List -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label for="capacidad" class="form-label">Capacidad de Carga</label>
+                                    <select class="form-select" id="capacidad">
+                                        <option value="">Todas las capacidades</option>
+                                        <option value="3">3 m³</option>
+                                        <option value="4">4 m³</option>
+                                        <option value="5">5 m³</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="marca" class="form-label">Marca</label>
+                                    <select class="form-select" id="marca">
+                                        <option value="">Todas las marcas</option>
+                                        <option value="cat">Caterpillar</option>
+                                        <option value="komatsu">Komatsu</option>
+                                        <option value="volvo">Volvo</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="disponibilidad" class="form-label">Disponibilidad</label>
+                                    <select class="form-select" id="disponibilidad">
+                                        <option value="">Todas</option>
+                                        <option value="disponible">Disponible</option>
+                                        <option value="alquilada">Alquilada</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100">Filtrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Grid -->
+            <div class="row g-4">
+                <!-- Cargador 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/cargador-cat-966k.jpg" class="card-img-top" alt="Cargador Frontal CAT 966K">
+                        <div class="card-body">
+                            <h5 class="card-title">Cargador Frontal CAT 966K</h5>
+                            <p class="card-text">Cargador frontal de alta eficiencia para proyectos de construcción y minería.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-box me-2"></i> Capacidad: 4.0 m³</li>
+                                <li><i class="fas fa-weight me-2"></i> Peso: 24 toneladas</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 22-26 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-success">Disponible</span>
+                                <a href="detalle.html?id=cf-cat-966k" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cargador 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/cargador-komatsu-wa470.jpg" class="card-img-top" alt="Cargador Frontal Komatsu WA470">
+                        <div class="card-body">
+                            <h5 class="card-title">Cargador Frontal Komatsu WA470</h5>
+                            <p class="card-text">Cargador versátil ideal para operaciones mineras y construcción.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-box me-2"></i> Capacidad: 4.5 m³</li>
+                                <li><i class="fas fa-weight me-2"></i> Peso: 25 toneladas</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 24-28 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-danger">Alquilada</span>
+                                <a href="detalle.html?id=cf-komatsu-wa470" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cargador 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <img src="../assets/images/maquinaria/cargador-volvo-l220h.jpg" class="card-img-top" alt="Cargador Frontal Volvo L220H">
+                        <div class="card-body">
+                            <h5 class="card-title">Cargador Frontal Volvo L220H</h5>
+                            <p class="card-text">Cargador de última generación con tecnología de ahorro de combustible.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-box me-2"></i> Capacidad: 5.0 m³</li>
+                                <li><i class="fas fa-weight me-2"></i> Peso: 32 toneladas</li>
+                                <li><i class="fas fa-gas-pump me-2"></i> Consumo: 25-30 L/h</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="badge bg-warning text-dark">En mantenimiento</span>
+                                <a href="detalle.html?id=cf-volvo-l220h" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-5" aria-label="Navegación de páginas">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora nuestros proyectos de construcción y minería en Cusco. Movimiento de tierras, infraestructura vial y más.">
+    <title>Nuestros Proyectos - ETC Vallenas</title>
+    <!-- Bootstrap CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="Ruta de navegación">
+                <ol class="breadcrumb mb-0" role="list">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Proyectos</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Isotope CSS -->
+    <link href="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="display-4">Nuestros Proyectos</h1>
+                    <p class="lead">Conozca los proyectos en los que hemos participado con nuestra maquinaria</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Proyectos</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 class="h5 card-title mb-4">Filtrar Proyectos</h2>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="sectorFilter" class="form-label">Sector</label>
+                                    <select class="form-select" id="sectorFilter" name="sector" aria-label="Filtrar por sector">
+                                        <option value="*">Todos los sectores</option>
+                                        <option value=".mineria">Minería</option>
+                                        <option value=".construccion">Construcción</option>
+                                        <option value=".infraestructura">Infraestructura</option>
+                                        <option value=".industrial">Industrial</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="yearFilter" class="form-label">Año</label>
+                                    <select class="form-select" id="yearFilter" name="anio" aria-label="Filtrar por año">
+                                        <option value="*">Todos los años</option>
+                                        <option value=".y2025">2025</option>
+                                        <option value=".y2024">2024</option>
+                                        <option value=".y2023">2023</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button class="btn btn-primary w-100" id="resetFilters" aria-label="Restablecer filtros">
+                                        <i class="fas fa-sync-alt me-2" aria-hidden="true"></i>Restablecer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="projects-grid">
+                <!-- Project Card 1 -->
+                <div class="col-md-6 col-lg-4 project-item mineria y2025">
+                    <div class="card h-100">
+                        <img src="../assets/images/proyectos/proyecto-minero-1.jpg" class="card-img-top" alt="Vista aérea de proyecto minero en Cusco">
+                        <div class="card-body">
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary me-2">Minería</span>
+                                <span class="badge bg-success">En Progreso</span>
+                            </div>
+                            <h3 class="h5 card-title">Proyecto Minero Las Bambas</h3>
+                            <p class="card-text">Movimiento de tierras y preparación de plataformas para ampliación de operaciones mineras.</p>
+                            <ul class="list-unstyled mb-3">
+                                <li><i class="fas fa-map-marker-alt me-2"></i>Cotabambas, Apurímac</li>
+                                <li><i class="fas fa-calendar me-2"></i>2025 - Presente</li>
+                            </ul>
+                            <a href="detalle.html?id=proy-minero-1" class="btn btn-primary">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="col-md-6 col-lg-4 project-item infraestructura y2024">
+                    <div class="card h-100">
+                        <img src="../assets/images/proyectos/proyecto-carretera-1.jpg" class="card-img-top" alt="Construcción de carretera en la región Cusco">
+                        <div class="card-body">
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary me-2">Infraestructura</span>
+                                <span class="badge bg-success">Completado</span>
+                            </div>
+                            <h3 class="h5 card-title">Carretera Cusco-Puno</h3>
+                            <p class="card-text">Construcción y mejoramiento de la carretera que conecta las ciudades de Cusco y Puno.</p>
+                            <ul class="list-unstyled mb-3">
+                                <li><i class="fas fa-map-marker-alt me-2"></i>Cusco - Puno</li>
+                                <li><i class="fas fa-calendar me-2"></i>2024</li>
+                            </ul>
+                            <a href="detalle.html?id=proy-infra-1" class="btn btn-primary">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="col-md-6 col-lg-4 project-item construccion y2025">
+                    <div class="card h-100">
+                        <img src="../assets/images/proyectos/proyecto-construccion-1.jpg" class="card-img-top" alt="Centro comercial en construcción en Cusco">
+                        <div class="card-body">
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary me-2">Construcción</span>
+                                <span class="badge bg-warning text-dark">En Proceso</span>
+                            </div>
+                            <h3 class="h5 card-title">Centro Comercial Real Plaza Cusco</h3>
+                            <p class="card-text">Excavación y movimiento de tierras para nuevo centro comercial en la ciudad.</p>
+                            <ul class="list-unstyled mb-3">
+                                <li><i class="fas fa-map-marker-alt me-2"></i>Cusco</li>
+                                <li><i class="fas fa-calendar me-2"></i>2025</li>
+                            </ul>
+                            <a href="detalle.html?id=proy-const-1" class="btn btn-primary">Ver Detalles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stats-item">
+                        <i class="fas fa-hard-hat fa-3x text-primary mb-3"></i>
+                        <h4 class="h2 mb-2">50+</h4>
+                        <p class="mb-0">Proyectos Completados</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-item">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h4 class="h2 mb-2">100+</h4>
+                        <p class="mb-0">Clientes Satisfechos</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-item">
+                        <i class="fas fa-truck-monster fa-3x text-primary mb-3"></i>
+                        <h4 class="h2 mb-2">30+</h4>
+                        <p class="mb-0">Máquinas en Operación</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stats-item">
+                        <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                        <h4 class="h2 mb-2">5</h4>
+                        <p class="mb-0">Regiones Atendidas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Filters -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Filtrar Proyectos</h5>
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <select class="form-select" id="sectorFilter">
+                                        <option value="">Todos los sectores</option>
+                                        <option value="mineria">Minería</option>
+                                        <option value="construccion">Construcción</option>
+                                        <option value="vial">Vial</option>
+                                        <option value="energia">Energía</option>
+                                        <option value="agroindustria">Agroindustria</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <select class="form-select" id="yearFilter">
+                                        <option value="">Todos los años</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-primary w-100" id="filterButton">Filtrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="projectsGrid">
+                <!-- Proyecto 1 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="vial" data-year="2023">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-carretera.jpg" class="card-img-top" alt="Construcción de carretera">
+                        <div class="card-body">
+                            <h3 class="card-title">Construcción Carretera Interoceánica</h3>
+                            <p class="card-text">Participación con 15 equipos en el tramo Cusco-Puerto Maldonado, realizando movimiento de tierras y excavaciones.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2023</span>
+                                <span class="badge bg-secondary">Vial</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> Consorcio Vial del Sur</li>
+                                <li><strong>Duración:</strong> 8 meses</li>
+                                <li><strong>Equipos:</strong> Excavadoras, motoniveladoras, compactadores</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 2 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="mineria" data-year="2022">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-mina.jpg" class="card-img-top" alt="Proyecto minero">
+                        <div class="card-body">
+                            <h3 class="card-title">Ampliación Mina Las Bambas</h3>
+                            <p class="card-text">Suministro de maquinaria pesada para movimiento de tierras en la ampliación de la mina a tajo abierto.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2022</span>
+                                <span class="badge bg-secondary">Minería</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> MMG Limited</li>
+                                <li><strong>Duración:</strong> 12 meses</li>
+                                <li><strong>Equipos:</strong> Cargadores frontales, volquetes, excavadoras</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 3 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="construccion" data-year="2024">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-edificio.jpg" class="card-img-top" alt="Construcción de edificio">
+                        <div class="card-body">
+                            <h3 class="card-title">Edificio Corporativo Cusco</h3>
+                            <p class="card-text">Excavación y movimiento de tierras para construcción de edificio corporativo de 15 pisos en el centro de Cusco.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2024</span>
+                                <span class="badge bg-secondary">Construcción</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> Inversiones Andinas SAC</li>
+                                <li><strong>Duración:</strong> 3 meses</li>
+                                <li><strong>Equipos:</strong> Excavadoras, volquetes, compactadores</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 4 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="energia" data-year="2023">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-hidroelectrico.jpg" class="card-img-top" alt="Proyecto hidroeléctrico">
+                        <div class="card-body">
+                            <h3 class="card-title">Central Hidroeléctrica Santa Teresa</h3>
+                            <p class="card-text">Trabajos de movimiento de tierras y excavación para la construcción de una central hidroeléctrica.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2023</span>
+                                <span class="badge bg-secondary">Energía</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> Enersur</li>
+                                <li><strong>Duración:</strong> 10 meses</li>
+                                <li><strong>Equipos:</strong> Excavadoras, volquetes, bulldozers</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 5 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="agroindustria" data-year="2022">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-agroindustrial.jpg" class="card-img-top" alt="Proyecto agroindustrial">
+                        <div class="card-body">
+                            <h3 class="card-title">Planta Procesadora de Quinua</h3>
+                            <p class="card-text">Preparación de terreno y movimiento de tierras para la construcción de una planta procesadora de quinua.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2022</span>
+                                <span class="badge bg-secondary">Agroindustria</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> Agroindustrias Andinas</li>
+                                <li><strong>Duración:</strong> 4 meses</li>
+                                <li><strong>Equipos:</strong> Motoniveladoras, compactadores, cargadores</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 6 -->
+                <div class="col-md-6 col-lg-4 project-item" data-sector="construccion" data-year="2024">
+                    <div class="card project-card h-100">
+                        <img src="../assets/images/proyectos/proyecto-hospital.jpg" class="card-img-top" alt="Construcción de hospital">
+                        <div class="card-body">
+                            <h3 class="card-title">Hospital Regional de Cusco</h3>
+                            <p class="card-text">Movimiento de tierras y excavación para la construcción del nuevo hospital regional de Cusco.</p>
+                            <div class="project-meta mb-3">
+                                <span class="badge bg-primary">2024</span>
+                                <span class="badge bg-secondary">Construcción</span>
+                            </div>
+                            <ul class="list-unstyled">
+                                <li><strong>Cliente:</strong> Gobierno Regional de Cusco</li>
+                                <li><strong>Duración:</strong> 6 meses</li>
+                                <li><strong>Equipos:</strong> Excavadoras, volquetes, compactadores</li>
+                            </ul>
+                            <a href="detalle.html" class="btn btn-primary mt-3">Ver proyecto completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <nav aria-label="Page navigation" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Anterior</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Siguiente</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto text-center">
+                    <h2 class="section-title">Nuestros Clientes</h2>
+                    <p class="lead">Empresas que han confiado en nuestros servicios</p>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente1.png" alt="Cliente 1" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente2.png" alt="Cliente 2" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente3.png" alt="Cliente 3" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente4.png" alt="Cliente 4" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente5.png" alt="Cliente 5" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente6.png" alt="Cliente 6" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente7.png" alt="Cliente 7" class="img-fluid client-logo">
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <img src="../assets/images/clientes/cliente8.png" alt="Cliente 8" class="img-fluid client-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Isotope
+            var $grid = $('#projects-grid').isotope({
+                itemSelector: '.project-item',
+                layoutMode: 'fitRows'
+            });
+
+            // Filter functions
+            $('#sectorFilter, #yearFilter').on('change', function() {
+                var sectorFilter = $('#sectorFilter').val();
+                var yearFilter = $('#yearFilter').val();
+                
+                var filterValue = '';
+                if (sectorFilter !== '*' && yearFilter !== '*') {
+                    filterValue = sectorFilter + yearFilter;
+                } else {
+                    filterValue = sectorFilter === '*' ? yearFilter : sectorFilter;
+                }
+                
+                $grid.isotope({ filter: filterValue });
+            });
+
+            // Reset filters
+            $('#resetFilters').on('click', function() {
+                $('#sectorFilter, #yearFilter').val('*');
+                $grid.isotope({ filter: '*' });
+            });
+
+            // Load components
+            loadComponents();
+        });
+
+        function loadComponents() {
+            // Cargar header
+            fetch('../includes/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                });
+            
+            // Cargar footer
+            fetch('../includes/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+        }
+    </script>
+
+    <script>
+        // Cargar componentes reutilizables
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar header
+            fetch('../includes/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                });
+            
+            // Cargar footer
+            fetch('../includes/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+            
+            // Cargar scripts
+            fetch('../includes/scripts.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('scripts-container').innerHTML = data;
+                });
+            
+            // Filtrado de proyectos
+            document.getElementById('filterButton').addEventListener('click', function() {
+                const sector = document.getElementById('sectorFilter').value;
+                const year = document.getElementById('yearFilter').value;
+                
+                const projectItems = document.querySelectorAll('.project-item');
+                
+                projectItems.forEach(item => {
+                    const itemSector = item.getAttribute('data-sector');
+                    const itemYear = item.getAttribute('data-year');
+                    
+                    const sectorMatch = !sector || itemSector === sector;
+                    const yearMatch = !year || itemYear === year;
+                    
+                    if (sectorMatch && yearMatch) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

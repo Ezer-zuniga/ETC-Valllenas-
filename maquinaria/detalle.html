@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles de Maquinaria - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Lightbox CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="index.html">Maquinaria</a></li>
+                    <li class="breadcrumb-item"><a href="#" id="categoria-link">Categoría</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="maquina-nombre">Nombre de la Máquina</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Equipment Detail -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Gallery -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div id="equipmentCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#equipmentCarousel" data-bs-slide-to="0" class="active" aria-label="Mostrar primera imagen" title="Primera imagen"></button>
+                                <button type="button" data-bs-target="#equipmentCarousel" data-bs-slide-to="1" aria-label="Mostrar segunda imagen" title="Segunda imagen"></button>
+                                <button type="button" data-bs-target="#equipmentCarousel" data-bs-slide-to="2" aria-label="Mostrar tercera imagen" title="Tercera imagen"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <a href="../assets/images/maquinaria/detalle-1.jpg" data-lightbox="gallery">
+                                        <img src="../assets/images/maquinaria/detalle-1.jpg" class="d-block w-100" alt="Vista frontal">
+                                    </a>
+                                </div>
+                                <div class="carousel-item">
+                                    <a href="../assets/images/maquinaria/detalle-2.jpg" data-lightbox="gallery">
+                                        <img src="../assets/images/maquinaria/detalle-2.jpg" class="d-block w-100" alt="Vista lateral">
+                                    </a>
+                                </div>
+                                <div class="carousel-item">
+                                    <a href="../assets/images/maquinaria/detalle-3.jpg" data-lightbox="gallery">
+                                        <img src="../assets/images/maquinaria/detalle-3.jpg" class="d-block w-100" alt="Vista posterior">
+                                    </a>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#equipmentCarousel" data-bs-slide="prev" aria-label="Imagen anterior" title="Ver imagen anterior">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Imagen anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#equipmentCarousel" data-bs-slide="next" aria-label="Imagen siguiente" title="Ver imagen siguiente">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Imagen siguiente</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="col-lg-6">
+                    <h1 class="mb-4" id="titulo-maquina">Nombre de la Máquina</h1>
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge bg-success me-2" id="estado-maquina">Disponible</span>
+                        <span class="text-muted">ID: <span id="id-maquina">M001</span></span>
+                    </div>
+                    <p class="lead mb-4" id="descripcion-maquina">Descripción detallada de la máquina y sus características principales.</p>
+
+                    <!-- Specifications -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Especificaciones Técnicas</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-weight me-2"></i> <strong>Peso:</strong> <span id="peso">0</span> toneladas</li>
+                                        <li class="mb-2"><i class="fas fa-arrows-alt me-2"></i> <strong>Dimensiones:</strong> <span id="dimensiones">L x A x H</span></li>
+                                        <li class="mb-2"><i class="fas fa-gas-pump me-2"></i> <strong>Consumo:</strong> <span id="consumo">0</span> L/h</li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm-6">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-calendar me-2"></i> <strong>Año:</strong> <span id="anio">0000</span></li>
+                                        <li class="mb-2"><i class="fas fa-tachometer-alt me-2"></i> <strong>Horómetro:</strong> <span id="horometro">0</span> horas</li>
+                                        <li class="mb-2"><i class="fas fa-tools me-2"></i> <strong>Mantenimiento:</strong> <span id="mantenimiento">Al día</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Características</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled" id="caracteristicas">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Característica 1</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Característica 2</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Característica 3</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#cotizacionModal">
+                            <i class="fas fa-file-invoice-dollar me-2"></i>Solicitar Cotización
+                        </button>
+                        <a href="https://wa.me/51984123456" class="btn btn-success btn-lg">
+                            <i class="fab fa-whatsapp me-2"></i>Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="row mt-5">
+                <div class="col-md-12">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="documentacion-tab" data-bs-toggle="tab" data-bs-target="#documentacion" type="button" role="tab" aria-controls="documentacion" aria-selected="true">
+                                <i class="fas fa-file-alt me-2"></i>Documentación
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="mantenimiento-tab" data-bs-toggle="tab" data-bs-target="#historial" type="button" role="tab" aria-controls="historial" aria-selected="false">
+                                <i class="fas fa-history me-2"></i>Historial de Mantenimiento
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="videos-tab" data-bs-toggle="tab" data-bs-target="#videos" type="button" role="tab" aria-controls="videos" aria-selected="false">
+                                <i class="fas fa-video me-2"></i>Videos
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-4 border border-top-0" id="myTabContent">
+                        <div class="tab-pane fade show active" id="documentacion" role="tabpanel">
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        Manual de Operación
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Descargar</a>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        Especificaciones Técnicas
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Descargar</a>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        Certificado de Operatividad
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Descargar</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane fade" id="historial" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Tipo</th>
+                                            <th>Descripción</th>
+                                            <th>Horómetro</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>01/08/2025</td>
+                                            <td>Preventivo</td>
+                                            <td>Cambio de aceite y filtros</td>
+                                            <td>500 hrs</td>
+                                            <td><span class="badge bg-success">Completado</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>15/07/2025</td>
+                                            <td>Correctivo</td>
+                                            <td>Reparación sistema hidráulico</td>
+                                            <td>485 hrs</td>
+                                            <td><span class="badge bg-success">Completado</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="videos" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="ratio ratio-16x9 mb-4">
+                                        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video de la máquina en operación" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="ratio ratio-16x9 mb-4">
+                                        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video de mantenimiento" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cotización Modal -->
+    <div class="modal fade" id="cotizacionModal" tabindex="-1" aria-labelledby="cotizacionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cotizacionModalLabel">Solicitar Cotización</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar ventana"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="cotizacionForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="empresa" class="form-label">Empresa</label>
+                                <input type="text" class="form-control" id="empresa" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" id="telefono" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fecha_inicio" class="form-label">Fecha de inicio</label>
+                                <input type="date" class="form-control" id="fecha_inicio" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="duracion" class="form-label">Duración del alquiler</label>
+                                <select class="form-select" id="duracion" required>
+                                    <option value="">Seleccione duración</option>
+                                    <option value="1">1 día</option>
+                                    <option value="7">1 semana</option>
+                                    <option value="15">15 días</option>
+                                    <option value="30">1 mes</option>
+                                    <option value="90">3 meses</option>
+                                    <option value="180">6 meses</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="proyecto" class="form-label">Descripción del proyecto</label>
+                                <textarea class="form-control" id="proyecto" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" form="cotizacionForm" class="btn btn-primary">Enviar Solicitud</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+    <script>
+        // Script para cargar los detalles de la máquina según el ID en la URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const maquinaId = params.get('id');
+            
+            // Aquí se cargarían los datos de la máquina desde una API o base de datos
+            // Por ahora usamos datos de ejemplo
+            const datosMaquina = {
+                id: maquinaId,
+                nombre: "Excavadora CAT 320",
+                categoria: "Excavadoras",
+                estado: "Disponible",
+                descripcion: "Excavadora hidráulica de última generación...",
+                peso: "20",
+                dimensiones: "9.5m x 3.2m x 3.5m",
+                consumo: "20-25",
+                anio: "2023",
+                horometro: "500",
+                mantenimiento: "Al día",
+                caracteristicas: [
+                    "Sistema hidráulico de alta eficiencia",
+                    "Cabina con aire acondicionado",
+                    "Sistema de monitoreo satelital"
+                ]
+            };
+
+            // Actualizar la interfaz con los datos
+            document.getElementById('titulo-maquina').textContent = datosMaquina.nombre;
+            document.getElementById('maquina-nombre').textContent = datosMaquina.nombre;
+            document.getElementById('categoria-link').textContent = datosMaquina.categoria;
+            document.getElementById('estado-maquina').textContent = datosMaquina.estado;
+            document.getElementById('id-maquina').textContent = datosMaquina.id;
+            document.getElementById('descripcion-maquina').textContent = datosMaquina.descripcion;
+            document.getElementById('peso').textContent = datosMaquina.peso;
+            document.getElementById('dimensiones').textContent = datosMaquina.dimensiones;
+            document.getElementById('consumo').textContent = datosMaquina.consumo;
+            document.getElementById('anio').textContent = datosMaquina.anio;
+            document.getElementById('horometro').textContent = datosMaquina.horometro;
+            document.getElementById('mantenimiento').textContent = datosMaquina.mantenimiento;
+
+            // Actualizar características
+            const caracteristicasContainer = document.getElementById('caracteristicas');
+            caracteristicasContainer.innerHTML = datosMaquina.caracteristicas.map(c => 
+                `<li class="mb-2"><i class="fas fa-check text-success me-2"></i>${c}</li>`
+            ).join('');
+        });
+    </script>
+</body>
+</html>

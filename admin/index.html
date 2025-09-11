@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel administrativo de ETC Vallenas - Gestión de maquinaria, servicios y proyectos">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:;">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>Dashboard Administrativo | ETC Vallenas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-32x32.svg">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon-32x32.svg">
+
+    <!-- CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/admin.css" rel="stylesheet">
+    <link href="../assets/css/admin-dark.css" rel="stylesheet">
+    <link href="../assets/css/progress-bars.css" rel="stylesheet">
+    <link href="../assets/css/components.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body class="admin-body">
+    <!-- Header -->
+    <header class="admin-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <button class="btn btn-sm btn-secondary me-2" id="sidebarToggle" aria-label="Alternar menú lateral" title="Alternar menú lateral">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <a class="navbar-brand" href="index.html">
+                    <img src="../assets/images/logo.png" alt="ETC Vallenas" height="30" class="d-inline-block align-text-top me-2">
+                    ETC Vallenas
+                </a>
+                
+                <div class="d-flex align-items-center ms-auto">
+                    <div class="dropdown me-3 d-none d-md-block">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge bg-danger notification-badge">3</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                            <h6 class="dropdown-header">Notificaciones</h6>
+                            <div class="notification-list">
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Mantenimiento programado</div>
+                                            <span class="small text-muted">Hace 5 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Nuevo proyecto asignado</div>
+                                            <span class="small text-muted">Hace 15 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-center small" href="#">Ver todas las notificaciones</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                            <img src="../assets/images/usuarios/avatar1.svg" width="32" height="32" class="rounded-circle me-2" alt="Avatar del usuario" title="Avatar del usuario">
+                            <span class="d-none d-md-inline">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../usuarios/perfil.html"><i class="fas fa-user me-2"></i>Perfil</a></li>
+                            <li><a class="dropdown-item" href="../usuarios/configuracion.html"><i class="fas fa-cog me-2"></i>Configuración</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../auth/logout.html"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-content">
+                <div class="sidebar-header p-3 border-bottom d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <img src="../assets/images/logo-small.png" alt="ETC" width="32" height="32" class="me-2">
+                        <h5 class="mb-0">Panel de Administración</h5>
+                    </div>
+                    <button class="btn-close btn-close-white d-lg-none close-sidebar" aria-label="Close"></button>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-maquinaria.html">
+                            <i class="fas fa-truck-monster me-2"></i>
+                            <span>Gestión de Maquinaria</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-servicios.html">
+                            <i class="fas fa-tools me-2"></i>
+                            <span>Gestión de Servicios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-proyectos.html">
+                            <i class="fas fa-project-diagram me-2"></i>
+                            <span>Gestión de Proyectos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-usuarios.html">
+                            <i class="fas fa-users me-2"></i>
+                            <span>Gestión de Usuarios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <span class="sidebar-heading px-3">Reportes</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            <span>Reportes de Ventas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-file-invoice me-2"></i>
+                            <span>Reportes de Mantenimiento</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            <span>Estadísticas</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h2 mb-0">Dashboard Administrativo</h1>
+                        <p class="text-muted mb-0">Resumen general de operaciones y estadísticas</p>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-light" type="button" title="Descargar reporte" id="downloadReport">
+                            <i class="fas fa-download me-2"></i>Reporte
+                        </button>
+                        <button class="btn btn-light" type="button" title="Actualizar datos" id="refreshData">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="stat-card-icon bg-primary bg-opacity-10">
+                                        <i class="fas fa-truck-monster text-primary"></i>
+                                    </div>
+                                    <div class="dropdown stat-card-actions">
+                                        <button class="btn btn-link btn-sm" type="button" data-bs-toggle="dropdown" aria-label="Opciones de equipo" title="Opciones de equipo">
+                                            <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="gestion-maquinaria.html">Ver detalles</a>
+                                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#reportModal">Generar reporte</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h6 class="stat-card-title">Equipos Activos</h6>
+                                <div class="stat-card-value">
+                                    <h3 class="mb-1">42</h3>
+                                    <div class="stat-card-trend positive">
+                                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                                        <span>5% vs mes anterior</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card-footer">
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" 
+                                         aria-label="Progreso de equipos activos"
+                                         aria-valuenow="75" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100"
+                                         title="75% de capacidad utilizada"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card">
+                            <div class="stat-card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="stat-card-icon bg-success bg-opacity-10">
+                                        <i class="fas fa-tools text-success" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="dropdown stat-card-actions">
+                                        <button class="btn btn-link btn-sm" type="button" data-bs-toggle="dropdown" aria-label="Opciones de servicios" title="Opciones de servicios">
+                                            <i class="fas fa-ellipsis-v" aria-hidden="true"></i>
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-end">
+                                            <a class="dropdown-item" href="gestion-servicios.html">Ver detalles</a>
+                                            <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#reportModal">Generar reporte</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h6 class="stat-card-title">Servicios Activos</h6>
+                                <div class="stat-card-value">
+                                    <h3 class="mb-1">56</h3>
+                                    <div class="stat-card-trend positive">
+                                        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                                        <span>8% vs mes anterior</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card-footer">
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" role="progressbar"
+                                         aria-label="Progreso de servicios activos"
+                                         aria-valuenow="82" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100"
+                                         title="82% de capacidad utilizada"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                    <p class="text-success mb-1">Proyectos Activos 2025</p>
+                                    <h3 class="fw-bold mb-0">18</h3>
+                                    <small class="text-success">
+                                        <i class="fas fa-arrow-up me-1"></i>12% vs mes anterior
+                                    </small>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-project-diagram text-success opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card bg-warning bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-warning mb-1">Clientes Activos</p>
+                                    <h3 class="fw-bold mb-0">136</h3>
+                                    <small class="text-success">
+                                        <i class="fas fa-arrow-up me-1"></i>8% vs mes anterior
+                                    </small>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-users text-warning opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="stat-card bg-info bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-info mb-1">Cotizaciones del Mes</p>
+                                    <h3 class="fw-bold mb-0">59</h3>
+                                    <small class="text-success">
+                                        <i class="fas fa-arrow-up me-1"></i>15% vs mes anterior
+                                    </small>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-file-invoice-dollar text-info opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Quick Stats -->
+                <div class="row mb-4">
+                    <!-- Main Chart -->
+                    <div class="col-lg-8 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h2 class="h5 mb-0">Ingresos Mensuales 2025</h2>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary active" data-period="month">Mensual</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-period="quarter">Trimestral</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" data-period="year">Anual</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="monthlyRevenueChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Stats and Pie Chart -->
+                    <div class="col-lg-4">
+                        <div class="row h-100">
+                            <div class="col-md-6 col-lg-12 mb-4">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body text-center">
+                                        <h3 class="card-title">S/ 285,750</h3>
+                                        <p class="card-text">Ingresos del Mes</p>
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-arrow-up me-1"></i>18.5%
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-12">
+                                <div class="card h-100">
+                                    <div class="card-header">
+                                        <h2 class="h5 mb-0">Estado de Equipos</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="equipmentStatusChart" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access and Recent Activities -->
+                <div class="row mb-4">
+                    <!-- Quick Access -->
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="h5 mb-0">Acceso Rápido</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <a href="gestion-maquinaria.html" class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                            <i class="fas fa-truck fa-2x mb-2 text-primary"></i>
+                                            <span>Maquinaria</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="gestion-proyectos.html" class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                            <i class="fas fa-project-diagram fa-2x mb-2 text-success"></i>
+                                            <span>Proyectos</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="gestion-servicios.html" class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                            <i class="fas fa-tools fa-2x mb-2 text-warning"></i>
+                                            <span>Servicios</span>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="gestion-usuarios.html" class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center p-3">
+                                            <i class="fas fa-users fa-2x mb-2 text-info"></i>
+                                            <span>Usuarios</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="col-lg-8">
+                        <div class="card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h2 class="h5 mb-0">Actividad Reciente</h2>
+                                <a href="#" class="btn btn-sm btn-link">Ver todo</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary-soft rounded p-2 me-3">
+                                                <i class="fas fa-truck text-primary"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex w-100 justify-content-between">
+                                                    <h6 class="mb-1">Nuevo alquiler registrado</h6>
+                                                    <small class="text-muted">Hace 3 minutos</small>
+                                                </div>
+                                                <p class="mb-1 text-muted">Excavadora CAT 320 - Cliente: Constructora ABC</p>
+                                                <small class="text-muted">Por: Juan Pérez</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-warning-soft rounded p-2 me-3">
+                                                <i class="fas fa-tools text-warning"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex w-100 justify-content-between">
+                                                    <h6 class="mb-1">Mantenimiento programado</h6>
+                                                    <small class="text-muted">Hace 2 horas</small>
+                                                </div>
+                                                <p class="mb-1 text-muted">Cargador Frontal #15 - Servicio técnico programado</p>
+                                                <small class="text-muted">Por: Dep. Mantenimiento</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success-soft rounded p-2 me-3">
+                                                <i class="fas fa-file-invoice-dollar text-success"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex w-100 justify-content-between">
+                                                    <h6 class="mb-1">Nueva cotización enviada</h6>
+                                                    <small class="text-muted">Hace 5 horas</small>
+                                                </div>
+                                                <p class="mb-1 text-muted">Proyecto Minero Las Bambas - 3 equipos</p>
+                                                <small class="text-muted">Por: María García</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info-soft rounded p-2 me-3">
+                                                <i class="fas fa-user-plus text-info"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex w-100 justify-content-between">
+                                                    <h6 class="mb-1">Nuevo cliente registrado</h6>
+                                                    <small class="text-muted">Hace 8 horas</small>
+                                                </div>
+                                                <p class="mb-1 text-muted">Minera Los Andes S.A. - Contacto: Ing. Carlos Rodríguez</p>
+                                                <small class="text-muted">Por: Ana Torres</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h2 class="h5 mb-0">Próximos Vencimientos</h2>
+                        <a href="#" class="btn btn-sm btn-link">Ver calendario</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card border-warning">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-warning-soft rounded p-2 me-3">
+                                                <i class="fas fa-tools text-warning"></i>
+                                            </div>
+                                            <h6 class="mb-0">Mantenimiento Preventivo</h6>
+                                        </div>
+                                        <p class="text-muted mb-1">Excavadora CAT 320</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-warning">3 días</span>
+                                            <small class="text-muted">15/09/2025</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card border-danger">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-danger-soft rounded p-2 me-3">
+                                                <i class="fas fa-file-contract text-danger"></i>
+                                            </div>
+                                            <h6 class="mb-0">Vencimiento de Contrato</h6>
+                                        </div>
+                                        <p class="text-muted mb-1">Constructora ABC</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">7 días</span>
+                                            <small class="text-muted">19/09/2025</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card border-info">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-info-soft rounded p-2 me-3">
+                                                <i class="fas fa-truck text-info"></i>
+                                            </div>
+                                            <h6 class="mb-0">Fin de Alquiler</h6>
+                                        </div>
+                                        <p class="text-muted mb-1">Volquete CAT 740</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-info">10 días</span>
+                                            <small class="text-muted">22/09/2025</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <div class="card border-success">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="bg-success-soft rounded p-2 me-3">
+                                                <i class="fas fa-project-diagram text-success"></i>
+                                            </div>
+                                            <h6 class="mb-0">Entrega de Proyecto</h6>
+                                        </div>
+                                        <p class="text-muted mb-1">Carretera Interoceánica</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-success">15 días</span>
+                                            <small class="text-muted">27/09/2025</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    
+    <script>
+        // Inicializar dashboard cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar gráficos
+            initCharts();
+            
+            // Configurar eventos de botones
+            document.getElementById('refreshData').addEventListener('click', function() {
+                showToast('info', 'Actualizando datos...');
+                // Simular actualización
+                setTimeout(() => {
+                    showToast('success', 'Datos actualizados correctamente');
+                }, 1500);
+            });
+
+            document.getElementById('downloadReport').addEventListener('click', function() {
+                showToast('info', 'Generando reporte...');
+                // Simular generación de reporte
+                setTimeout(() => {
+                    showToast('success', 'Reporte descargado correctamente');
+                }, 2000);
+            });
+
+            // Configurar botones de período de gráfico
+            document.querySelectorAll('[data-period]').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('[data-period]').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    updateChartPeriod(this.dataset.period);
+                });
+            });
+        });
+
+        // Inicializar gráficos
+        function initCharts() {
+            // Gráfico de ingresos mensuales
+            const revenueCtx = document.getElementById('monthlyRevenueChart');
+            if (revenueCtx) {
+                window.revenueChart = new Chart(revenueCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                        datasets: [{
+                            label: 'Ingresos (S/)',
+                            data: [185000, 210000, 195000, 220000, 245000, 265000, 280000, 275000, 285750, 0, 0, 0],
+                            backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            title: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return 'S/ ' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Gráfico de estado de equipos
+            const equipmentCtx = document.getElementById('equipmentStatusChart');
+            if (equipmentCtx) {
+                window.equipmentChart = new Chart(equipmentCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Disponible', 'Alquilado', 'Mantenimiento', 'Reparación'],
+                        datasets: [{
+                            data: [28, 8, 4, 2],
+                            backgroundColor: [
+                                'rgba(40, 167, 69, 0.8)',
+                                'rgba(23, 162, 184, 0.8)',
+                                'rgba(255, 193, 7, 0.8)',
+                                'rgba(220, 53, 69, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(40, 167, 69, 1)',
+                                'rgba(23, 162, 184, 1)',
+                                'rgba(255, 193, 7, 1)',
+                                'rgba(220, 53, 69, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Actualizar período del gráfico (simulado)
+        function updateChartPeriod(period) {
+            showToast('info', `Cambiando a vista ${period}`);
+            // Aquí iría la lógica real para actualizar los datos del gráfico
+        }
+
+        // Función para mostrar notificaciones toast
+        function showToast(type, message) {
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            `;
+
+            const container = document.querySelector('.toast-container');
+            container.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Eliminar el toast después de que se oculte
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+    </script>
+</body>
+</html>

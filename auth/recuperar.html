@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="description" content="Recupera tu contraseña de ETC Vallenas">
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center min-vh-100 align-items-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <img src="../assets/img/logo.png" alt="Logo ETC Vallenas" class="mb-4" width="150">
+                            <h1 class="h3">Recuperar Contraseña</h1>
+                            <p class="text-muted">Te enviaremos un enlace para restablecer tu contraseña</p>
+                        </div>
+                        
+                        <form id="recuperarForm" action="#" method="POST">
+                            <div class="mb-4">
+                                <label for="email" class="form-label">Correo Electrónico</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" name="email" required 
+                                           aria-label="Ingresa tu correo electrónico">
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Enviar Enlace
+                                </button>
+                                <a href="login.html" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>Volver al Inicio de Sesión
+                                </a>
+                            </div>
+                        </form>
+
+                        <div class="alert alert-info mt-4" role="alert">
+                            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                            Recibirás un correo electrónico con instrucciones para restablecer tu contraseña.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('recuperarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Aquí iría la lógica para enviar el correo de recuperación
+            alert('Si el correo existe en nuestra base de datos, recibirás un enlace para restablecer tu contraseña.');
+            document.getElementById('email').value = '';
+        });
+    </script>
+</body>
+</html>

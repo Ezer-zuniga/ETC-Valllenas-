@@ -1,0 +1,64 @@
+<!-- Admin Header -->
+<header class="admin-header bg-white shadow-sm">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col">
+                <button id="sidebarToggle" class="btn btn-link d-lg-none me-2" type="button" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <img src="../assets/images/logo.png" alt="ETC Vallenas Logo" class="admin-logo" height="40">
+            </div>
+            <div class="col-auto">
+                <div class="d-flex align-items-center">
+                    <!-- Notifications -->
+                    <div class="dropdown me-3">
+                        <button class="btn btn-link position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ver notificaciones">
+                            <i class="fas fa-bell text-muted"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                                <span class="visually-hidden">notificaciones sin leer</span>
+                            </span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><h6 class="dropdown-header">Notificaciones</h6></li>
+                            <li><a class="dropdown-item" href="#">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-exclamation-circle text-warning"></i>
+                                    </div>
+                                    <div class="ms-2">
+                                        <p class="mb-0">Mantenimiento programado</p>
+                                        <small class="text-muted">Hace 5 minutos</small>
+                                    </div>
+                                </div>
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-center" href="#">Ver todas</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="dropdown">
+                        <button class="btn btn-link d-flex align-items-center text-decoration-none" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="../assets/images/avatar-default.jpg" class="rounded-circle me-2" width="32" height="32" alt="Usuario">
+                            <span class="d-none d-md-block text-dark">Admin</span>
+                            <i class="fas fa-chevron-down ms-2 text-muted small"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../usuarios/perfil.html">
+                                <i class="fas fa-user me-2 text-muted"></i>Mi Perfil
+                            </a></li>
+                            <li><a class="dropdown-item" href="../usuarios/configuracion.html">
+                                <i class="fas fa-cog me-2 text-muted"></i>Configuración
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="../auth/logout.html">
+                                <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

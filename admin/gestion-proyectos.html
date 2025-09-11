@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de gestión de proyectos de ETC Vallenas - Control y seguimiento de proyectos">
+    <title>Gestión de Proyectos | ETC Vallenas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+    
+    <!-- CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/admin.css" rel="stylesheet">
+    <link href="../assets/css/progress-bars.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Header -->
+    <header class="admin-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <button class="btn btn-sm btn-secondary me-2" id="sidebarToggle" aria-label="Alternar menú lateral" title="Alternar menú lateral">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <a class="navbar-brand" href="index.html">
+                    <img src="../assets/images/logo.png" alt="ETC Vallenas" height="30" class="d-inline-block align-text-top me-2">
+                    ETC Vallenas
+                </a>
+                
+                <div class="d-flex align-items-center ms-auto">
+                    <div class="dropdown me-3 d-none d-md-block">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge bg-danger notification-badge">3</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                            <h6 class="dropdown-header">Notificaciones</h6>
+                            <div class="notification-list">
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Mantenimiento programado</div>
+                                            <span class="small text-muted">Hace 5 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Nuevo proyecto asignado</div>
+                                            <span class="small text-muted">Hace 15 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-center small" href="#">Ver todas las notificaciones</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                            <img src="../assets/images/usuarios/avatar1.jpg" width="32" height="32" class="rounded-circle me-2" alt="Avatar del usuario" title="Avatar del usuario">
+                            <span class="d-none d-md-inline">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../usuarios/perfil.html"><i class="fas fa-user me-2"></i>Perfil</a></li>
+                            <li><a class="dropdown-item" href="../usuarios/configuracion.html"><i class="fas fa-cog me-2"></i>Configuración</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../auth/logout.html"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-content">
+                <div class="sidebar-header p-3 border-bottom">
+                    <h5 class="mb-0">Panel de Administración</h5>
+                    <button class="btn-close btn-close-white d-lg-none close-sidebar" aria-label="Close"></button>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-maquinaria.html">
+                            <i class="fas fa-truck-monster me-2"></i>
+                            <span>Gestión de Maquinaria</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-servicios.html">
+                            <i class="fas fa-tools me-2"></i>
+                            <span>Gestión de Servicios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gestion-proyectos.html">
+                            <i class="fas fa-project-diagram me-2"></i>
+                            <span>Gestión de Proyectos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-usuarios.html">
+                            <i class="fas fa-users me-2"></i>
+                            <span>Gestión de Usuarios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <span class="sidebar-heading px-3">Reportes</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            <span>Reportes de Ventas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-file-invoice me-2"></i>
+                            <span>Reportes de Mantenimiento</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            <span>Estadísticas</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h2 mb-0">Gestión de Proyectos</h1>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nuevoProyectoModal">
+                            <i class="fas fa-plus me-2"></i>Nuevo Proyecto
+                        </button>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-light" title="Exportar a Excel">
+                                <i class="fas fa-file-excel me-2"></i>Excel
+                            </button>
+                            <button type="button" class="btn btn-light" title="Exportar a PDF">
+                                <i class="fas fa-file-pdf me-2"></i>PDF
+                            </button>
+                            <button type="button" class="btn btn-light" title="Imprimir lista">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-primary bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-primary mb-1">Total Proyectos</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="15">15</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-project-diagram text-primary opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-success bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-success mb-1">Activos</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="8">8</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-play-circle text-success opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-warning bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-warning mb-1">Pendientes</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="4">4</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-pause-circle text-warning opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-info bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-info mb-1">Completados</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="3">3</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle text-info opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form class="row g-3" id="filterForm">
+                            <div class="col-md-3">
+                                <label for="filtroEstado" class="form-label">Estado</label>
+                                <select class="form-select select2" id="filtroEstado" data-filter="status">
+                                    <option value="">Todos los estados</option>
+                                    <option value="activo">Activo</option>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="completado">Completado</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroTipo" class="form-label">Tipo</label>
+                                <select class="form-select select2" id="filtroTipo" data-filter="type">
+                                    <option value="">Todos los tipos</option>
+                                    <option value="construccion">Construcción</option>
+                                    <option value="mineria">Minería</option>
+                                    <option value="vial">Vial</option>
+                                    <option value="industrial">Industrial</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroCliente" class="form-label">Cliente</label>
+                                <select class="form-select select2" id="filtroCliente" data-filter="client">
+                                    <option value="">Todos los clientes</option>
+                                    <option value="ministerio">Ministerio de Transportes</option>
+                                    <option value="minera">Minera Las Bambas</option>
+                                    <option value="constructora">Constructora Graña y Montero</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="searchInput" class="form-label">Buscar</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="searchInput" 
+                                           placeholder="Nombre, ID, cliente..." data-filter="search">
+                                    <button class="btn btn-outline-secondary" type="button" aria-label="Buscar proyectos">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Projects Table -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover datatable" id="projectsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre del Proyecto</th>
+                                        <th>Cliente</th>
+                                        <th>Tipo</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Fecha Fin</th>
+                                        <th>Estado</th>
+                                        <th>Progreso</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PRY001</td>
+                                        <td>
+                                            <div class="fw-bold">Construcción Carretera Interoceánica</div>
+                                            <small class="text-muted">Cusco - Puno</small>
+                                        </td>
+                                        <td>Ministerio de Transportes</td>
+                                        <td>Vial</td>
+                                        <td>01/06/2025</td>
+                                        <td>31/12/2025</td>
+                                        <td>
+                                            <span class="badge bg-success">Activo</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 me-2 progress-slim" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del proyecto: 75%">
+                                                    <div class="progress-bar bg-success progress-75" title="75% completado" aria-label="75% del proyecto completado">75%</div>
+                                                </div>
+                                                <span>75%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar proyecto" data-bs-toggle="modal" data-bs-target="#editarProyectoModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar proyecto" data-action="delete" data-id="PRY001" data-type="proyecto">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRY002</td>
+                                        <td>
+                                            <div class="fw-bold">Ampliación Mina Las Bambas</div>
+                                            <small class="text-muted">Apurímac</small>
+                                        </td>
+                                        <td>Minera Las Bambas</td>
+                                        <td>Minería</td>
+                                        <td>15/07/2025</td>
+                                        <td>15/01/2026</td>
+                                        <td>
+                                            <span class="badge bg-warning">Pendiente</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 me-2 progress-slim" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del proyecto: 30%">
+                                                    <div class="progress-bar bg-warning progress-30" title="30% completado" aria-label="30% del proyecto completado">30%</div>
+                                                </div>
+                                                <span>30%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar proyecto" data-bs-toggle="modal" data-bs-target="#editarProyectoModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar proyecto" data-action="delete" data-id="PRY002" data-type="proyecto">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRY003</td>
+                                        <td>
+                                            <div class="fw-bold">Planta de Tratamiento de Aguas</div>
+                                            <small class="text-muted">Arequipa</small>
+                                        </td>
+                                        <td>Sedapar</td>
+                                        <td>Industrial</td>
+                                        <td>10/05/2025</td>
+                                        <td>10/11/2025</td>
+                                        <td>
+                                            <span class="badge bg-success">Activo</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 me-2 progress-slim" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso del proyecto: 60%">
+                                                    <div class="progress-bar bg-success progress-60" title="60% completado" aria-label="60% del proyecto completado">60%</div>
+                                                </div>
+                                                <span>60%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar proyecto" data-bs-toggle="modal" data-bs-target="#editarProyectoModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver detalles">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar proyecto" data-action="delete" data-id="PRY003" data-type="proyecto">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nuevo Proyecto Modal -->
+                <div class="modal fade" id="nuevoProyectoModal" tabindex="-1" aria-labelledby="nuevoProyectoModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="nuevoProyectoModalLabel">Nuevo Proyecto</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="formNuevoProyecto" class="row g-3" data-autosave>
+                                    <div class="col-md-6">
+                                        <label for="nombreProyecto" class="form-label">Nombre del Proyecto</label>
+                                        <input type="text" class="form-control" id="nombreProyecto" name="nombre" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="clienteProyecto" class="form-label">Cliente</label>
+                                        <select class="form-select select2" id="clienteProyecto" name="cliente" required>
+                                            <option value="">Seleccionar cliente...</option>
+                                            <option value="ministerio">Ministerio de Transportes</option>
+                                            <option value="minera">Minera Las Bambas</option>
+                                            <option value="sedapar">Sedapar</option>
+                                            <option value="otros">Otro</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tipoProyecto" class="form-label">Tipo de Proyecto</label>
+                                        <select class="form-select select2" id="tipoProyecto" name="tipo" required>
+                                            <option value="">Seleccionar tipo...</option>
+                                            <option value="construccion">Construcción</option>
+                                            <option value="mineria">Minería</option>
+                                            <option value="vial">Vial</option>
+                                            <option value="industrial">Industrial</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="estadoProyecto" class="form-label">Estado</label>
+                                        <select class="form-select select2" id="estadoProyecto" name="estado" required>
+                                            <option value="activo">Activo</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="completado">Completado</option>
+                                            <option value="cancelado">Cancelado</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
+                                        <input type="date" class="form-control" id="fechaInicio" name="fecha_inicio" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="fechaFin" class="form-label">Fecha de Fin Estimada</label>
+                                        <input type="date" class="form-control" id="fechaFin" name="fecha_fin" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="presupuestoProyecto" class="form-label">Presupuesto</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">S/</span>
+                                            <input type="number" class="form-control" id="presupuestoProyecto" name="presupuesto" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="maquinariaAsignada" class="form-label">Maquinaria Asignada</label>
+                                        <select class="form-select select2" id="maquinariaAsignada" name="maquinaria[]" multiple>
+                                            <option value="excavadora">Excavadora CAT 320</option>
+                                            <option value="cargador">Cargador Frontal 950</option>
+                                            <option value="rodillo">Rodillo Compactador</option>
+                                            <option value="volquete">Volquete CAT 740</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="descripcionProyecto" class="form-label">Descripción del Proyecto</label>
+                                        <textarea class="form-control" id="descripcionProyecto" name="descripcion" rows="3" required></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" form="formNuevoProyecto" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Guardar Proyecto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Confirmation Modal -->
+                <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="deleteConfirmModalLabel">Confirmar Eliminación</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>¿Está seguro de eliminar este proyecto? Esta action no se puede deshacer.</p>
+                                <div class="alert alert-danger">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    Esta acción eliminará todos los registros asociados al proyecto.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="button" class="btn btn-danger" id="confirmDelete">
+                                    <i class="fas fa-trash me-2"></i>Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

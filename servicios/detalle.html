@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalles de nuestros servicios de construcción, minería y agroindustria en ETC Vallenas">
+    <title>Detalle de Servicio - ETC Vallenas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+    
+    <!-- CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="Ruta de navegación">
+                <ol class="breadcrumb mb-0" role="list">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="index.html">Servicios</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="servicio-nombre">Nombre del Servicio</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Service Detail -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Service Header -->
+            <div class="row mb-5">
+                <div class="col-lg-8">
+                    <h1 id="titulo-servicio" class="display-4 mb-3">Nombre del Servicio</h1>
+                    <p id="descripcion-servicio" class="lead">Descripción detallada del servicio.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="service-meta bg-light p-4 rounded">
+                        <h4 class="mb-4">Información del Servicio</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-clock me-2 text-primary"></i>
+                                <strong>Disponibilidad:</strong>
+                                <span id="disponibilidad">24/7</span>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                                <strong>Cobertura:</strong>
+                                <span id="cobertura">Región Cusco</span>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-calendar me-2 text-primary"></i>
+                                <strong>Tiempo mínimo:</strong>
+                                <span id="tiempo-minimo">Por definir</span>
+                            </li>
+                        </ul>
+                        <a href="../contacto/index.html" class="btn btn-primary w-100">Solicitar Cotización</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Features -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Características del Servicio</h2>
+                    <div class="row g-4" id="caracteristicas-servicio">
+                        <!-- Las características se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Process -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Proceso de Servicio</h2>
+                    <div class="timeline">
+                        <div class="timeline-item" id="proceso-servicio">
+                            <!-- El proceso se cargará dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Used -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Equipos Utilizados</h2>
+                    <div class="row g-4" id="equipos-servicio">
+                        <!-- Los equipos se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Gallery -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="mb-4">Galería de Trabajos</h2>
+                    <div class="row g-4" id="galeria-servicio">
+                        <!-- La galería se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Services -->
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="mb-4">Servicios Relacionados</h2>
+                    <div class="row g-4" id="servicios-relacionados">
+                        <!-- Los servicios relacionados se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+    <script>
+        // Cargar contenido dinámico
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener parámetros de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const servicioId = urlParams.get('id');
+
+            // Cargar datos del servicio
+            cargarDatosServicio(servicioId);
+        });
+
+        function cargarDatosServicio(id) {
+            // Aquí irá la lógica para cargar los datos del servicio
+            // Por ahora usaremos datos de ejemplo
+            const servicio = {
+                nombre: 'Alquiler de Maquinaria',
+                descripcion: 'Ofrecemos una amplia gama de maquinaria pesada para construcción y minería, con servicio completo de mantenimiento y soporte técnico 24/7.',
+                disponibilidad: '24/7',
+                cobertura: 'Región Cusco',
+                tiempoMinimo: '1 semana',
+                caracteristicas: [
+                    {
+                        icono: 'fa-tools',
+                        titulo: 'Mantenimiento Incluido',
+                        descripcion: 'Servicio completo de mantenimiento preventivo y correctivo.'
+                    },
+                    // Agregar más características según sea necesario
+                ],
+                proceso: [
+                    {
+                        paso: 1,
+                        titulo: 'Solicitud',
+                        descripcion: 'Contacto inicial y evaluación de necesidades.'
+                    },
+                    // Agregar más pasos según sea necesario
+                ]
+            };
+
+            // Actualizar el contenido de la página
+            actualizarContenido(servicio);
+        }
+
+        function actualizarContenido(servicio) {
+            // Actualizar título y metadatos
+            document.getElementById('servicio-nombre').textContent = servicio.nombre;
+            document.getElementById('titulo-servicio').textContent = servicio.nombre;
+            document.getElementById('descripcion-servicio').textContent = servicio.descripcion;
+            document.getElementById('disponibilidad').textContent = servicio.disponibilidad;
+            document.getElementById('cobertura').textContent = servicio.cobertura;
+            document.getElementById('tiempo-minimo').textContent = servicio.tiempoMinimo;
+
+            // Actualizar características
+            const caracteristicasContainer = document.getElementById('caracteristicas-servicio');
+            servicio.caracteristicas.forEach(caracteristica => {
+                const caracteristicaHTML = `
+                    <div class="col-md-4">
+                        <div class="card border-0 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas ${caracteristica.icono} fa-3x text-primary mb-3"></i>
+                                <h4 class="card-title">${caracteristica.titulo}</h4>
+                                <p class="card-text">${caracteristica.descripcion}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                caracteristicasContainer.innerHTML += caracteristicaHTML;
+            });
+
+            // Actualizar proceso
+            const procesoContainer = document.getElementById('proceso-servicio');
+            servicio.proceso.forEach(paso => {
+                const pasoHTML = `
+                    <div class="timeline-item">
+                        <div class="timeline-year">${paso.paso}</div>
+                        <div class="timeline-content">
+                            <h4>${paso.titulo}</h4>
+                            <p>${paso.descripcion}</p>
+                        </div>
+                    </div>
+                `;
+                procesoContainer.innerHTML += pasoHTML;
+            });
+        }
+    </script>
+</body>
+</html>

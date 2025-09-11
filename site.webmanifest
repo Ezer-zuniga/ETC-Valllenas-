@@ -1,0 +1,14 @@
+{
+  "name": "ETC Vallenas",
+  "short_name": "ETC",
+  "icons": [
+    {
+      "src": "assets/images/favicon-32x32.svg",
+      "sizes": "32x32",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

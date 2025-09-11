@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETC Vallenas - Alquiler de Maquinaria Pesada en Cusco</title>
+    
+    <!-- Meta tags para SEO -->
+    <meta name="description" content="Empresa líder en alquiler de maquinaria pesada en Cusco. Excavadoras, cargadores frontales y equipos de construcción con servicio 24/7.">
+    <meta name="keywords" content="alquiler maquinaria pesada, construcción Cusco, excavadoras, cargadores frontales">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon-32x32.svg">
+    
+    <!-- CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Alerts Container -->
+    <div class="alerts-container position-fixed top-0 end-0 p-3" style="z-index: 1070;"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-white" style="z-index: 9999;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="assets/images/logo.png" alt="ETC Vallenas" height="40">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Alternar navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html" aria-current="page">Inicio</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Servicios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="servicios/index.html">Todos los Servicios</a></li>
+                                <li><a class="dropdown-item" href="servicios/alquiler-maquinaria.html">Alquiler de Maquinaria</a></li>
+                                <li><a class="dropdown-item" href="servicios/mantenimiento.html">Mantenimiento</a></li>
+                                <li><a class="dropdown-item" href="servicios/venta-repuestos.html">Venta de Repuestos</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Maquinaria
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="maquinaria/catalogo.html">Catálogo Completo</a></li>
+                                <li><a class="dropdown-item" href="maquinaria/excavadoras.html">Excavadoras</a></li>
+                                <li><a class="dropdown-item" href="maquinaria/cargadores.html">Cargadores Frontales</a></li>
+                                <li><a class="dropdown-item" href="maquinaria/volquetes.html">Volquetes</a></li>
+                                <li><a class="dropdown-item" href="maquinaria/rodillos.html">Rodillos</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="proyectos/index.html">Proyectos</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empresa
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="empresa/index.html">Presentación</a></li>
+                                <li><a class="dropdown-item" href="empresa/sobre-nosotros.html">Sobre Nosotros</a></li>
+                                <li><a class="dropdown-item" href="empresa/historia.html">Historia</a></li>
+                                <li><a class="dropdown-item" href="empresa/valores.html">Valores</a></li>
+                                <li><a class="dropdown-item" href="empresa/certificaciones.html">Certificaciones</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contacto/index.html">Contacto</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="blog/index.html">Blog</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="navbar-actions d-flex align-items-center">
+                        <div class="contact-info me-3 d-none d-lg-block">
+                            <a href="tel:+51984123456" class="text-dark text-decoration-none me-3">
+                                <i class="fas fa-phone-alt me-1"></i>
+                                +51 984 123 456
+                            </a>
+                            <a href="mailto:info@etcvallenascusco.com" class="text-dark text-decoration-none">
+                                <i class="fas fa-envelope me-1"></i>
+                                info@etcvallenascusco.com
+                            </a>
+                        </div>
+                        <div class="social-links d-none d-lg-flex align-items-center">
+                            <a href="https://facebook.com/etcvallenas" class="me-2" aria-label="Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://instagram.com/etcvallenas" class="me-2" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://linkedin.com/company/etcvallenas" class="me-2" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://youtube.com/etcvallenas" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                        <a href="#" class="btn btn-primary ms-3">COTIZAR AHORA</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="Carrusel de imágenes destacadas" id="main-content">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <picture>
+                        <source srcset="assets/images/hero-1.webp" type="image/webp">
+                        <img src="assets/images/hero-1.jpg" class="d-block w-100" alt="Maquinaria pesada ETC Vallenas trabajando en proyecto de construcción" width="1920" height="1080" loading="eager">
+                    </picture>
+                    <div class="carousel-caption d-none d-md-block">
+                        <h1 class="display-4 fw-bold text-shadow">Soluciones en Maquinaria Pesada</h1>
+                        <p class="lead fs-3 text-shadow">Alquiler de equipos para construcción y minería en Cusco y todo el Perú</p>
+                        <div class="mt-4">
+                            <a href="servicios/" class="btn btn-primary btn-lg me-2 shadow">Nuestros Servicios</a>
+                            <a href="contacto/" class="btn btn-outline-light btn-lg shadow">Solicitar Cotización</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <picture>
+                        <source srcset="assets/images/hero-2.webp" type="image/webp">
+                        <img src="assets/images/hero-2.jpg" class="d-block w-100" alt="Flota moderna de excavadoras ETC Vallenas en obra" width="1920" height="1080" loading="lazy">
+                    </picture>
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2 class="display-4 fw-bold text-shadow">Equipos Modernos y en Perfecto Estado</h2>
+                        <p class="lead fs-3 text-shadow">Flota mantenida rigurosamente para máximo rendimiento y seguridad</p>
+                        <div class="mt-4">
+                            <a href="maquinaria/" class="btn btn-primary btn-lg me-2 shadow">Ver Maquinaria</a>
+                            <a href="empresa/certificaciones.html" class="btn btn-outline-light btn-lg shadow">Nuestras Certificaciones</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <picture>
+                        <source srcset="assets/images/hero-3.webp" type="image/webp">
+                        <img src="assets/images/hero-3.jpg" class="d-block w-100" alt="Equipo profesional de ETC Vallenas en proyecto minero" width="1920" height="1080" loading="lazy">
+                    </picture>
+                    <div class="carousel-caption d-none d-md-block">
+                        <h2 class="display-4 fw-bold text-shadow">Más de 15 Años de Experiencia</h2>
+                        <p class="lead fs-3 text-shadow">Participación en los proyectos más importantes del sur del Perú</p>
+                        <div class="mt-4">
+                            <a href="proyectos/" class="btn btn-primary btn-lg me-2 shadow">Nuestros Proyectos</a>
+                            <a href="empresa/sobre-nosotros.html" class="btn btn-outline-light btn-lg shadow">Conoce Nuestra Historia</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Servicios Destacados -->
+    <section class="services-section py-5 bg-light" aria-labelledby="servicios-titulo">
+        <div class="container">
+            <h2 id="servicios-titulo" class="text-center display-5 mb-5">Servicios Destacados</h2>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in-up">
+                    <div class="card h-100 shadow-sm">
+                        <img src="assets/images/alquiler-maquinaria.jpg" class="card-img-top" alt="Alquiler de excavadoras y maquinaria pesada en Cusco" width="400" height="300" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="h4">Alquiler de Maquinaria</h3>
+                            <p class="card-text">Amplia flota de excavadoras, cargadores frontales y equipos especializados para proyectos de construcción y minería. Servicio disponible 24/7.</p>
+                            <ul class="list-unstyled mb-4">
+                                <li><i class="fas fa-check text-success me-2"></i>Equipos certificados</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Mantenimiento preventivo</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Operadores calificados</li>
+                            </ul>
+                            <a href="maquinaria/index.html" class="btn btn-primary">Ver Equipos</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in-up-delay-1">
+                    <div class="card h-100 shadow-sm">
+                        <img src="assets/images/movimiento-tierras.jpg" class="card-img-top" alt="Servicios de movimiento de tierras en Cusco" width="400" height="300" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="h4">Movimiento de Tierras</h3>
+                            <p class="card-text">Servicios especializados de excavación, nivelación y preparación de terrenos para proyectos de construcción y minería.</p>
+                            <ul class="list-unstyled mb-4">
+                                <li><i class="fas fa-check text-success me-2"></i>Estudios topográficos</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Cronogramas optimizados</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Control de calidad</li>
+                            </ul>
+                            <a href="servicios/detalle.html?servicio=movimiento-tierras" class="btn btn-primary">Más Información</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in-up-delay-2">
+                    <div class="card h-100 shadow-sm">
+                        <img src="assets/images/transporte.jpg" class="card-img-top" alt="Transporte de maquinaria pesada en Cusco" width="400" height="300" loading="lazy">
+                        <div class="card-body">
+                            <h3 class="h4">Transporte de Maquinaria</h3>
+                            <p class="card-text">Servicio seguro y eficiente de transporte de maquinaria pesada a nivel nacional. Cumplimos con todas las normativas de seguridad.</p>
+                            <ul class="list-unstyled mb-4">
+                                <li><i class="fas fa-check text-success me-2"></i>Permisos vigentes</li>
+                                <li><i class="fas fa-check text-success me-2"></i>GPS en tiempo real</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Seguros completos</li>
+                            </ul>
+                            <a href="servicios/detalle.html?servicio=transporte" class="btn btn-primary">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="proyectos/" class="btn btn-primary">Ver todos los proyectos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-section py-5 bg-primary text-white" aria-labelledby="stats-titulo">
+        <div class="container">
+            <h2 id="stats-titulo" class="text-center h1 mb-5 visually-hidden">Nuestras Cifras</h2>
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <i class="fas fa-truck-monster fa-3x mb-3"></i>
+                        <div class="h2 fw-bold" data-count="50">50+</div>
+                        <p class="mb-0">Unidades de Maquinaria</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <i class="fas fa-hard-hat fa-3x mb-3"></i>
+                        <div class="h2 fw-bold" data-count="100">100+</div>
+                        <p class="mb-0">Profesionales Calificados</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <i class="fas fa-building fa-3x mb-3"></i>
+                        <div class="h2 fw-bold" data-count="200">200+</div>
+                        <p class="mb-0">Proyectos Completados</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item">
+                        <i class="fas fa-star fa-3x mb-3"></i>
+                        <div class="h2 fw-bold" data-count="15">15+</div>
+                        <p class="mb-0">Años de Experiencia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maquinaria Destacada -->
+    <section class="py-5" id="equipment">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto text-center">
+                    <h2 class="section-title">Maquinaria Destacada</h2>
+                    <p class="lead">Nuestros equipos más solicitados</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card equipment-card h-100">
+                        <img src="assets/images/maquinaria/excavadora-320.jpg" class="card-img-top" alt="Excavadora CAT 320">
+                        <div class="card-body">
+                            <h3 class="card-title">Excavadora CAT 320</h3>
+                            <p class="card-text">Potente excavadora hidráulica ideal para movimiento de tierras y excavación.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 1.8 m³</li>
+                                <li><strong>Potencia:</strong> 125 HP</li>
+                                <li><strong>Peso:</strong> 20 toneladas</li>
+                            </ul>
+                            <a href="maquinaria/detalle.html" class="btn btn-primary">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card equipment-card h-100">
+                        <img src="assets/images/maquinaria/cargador-frontal-950.jpg" class="card-img-top" alt="Cargador Frontal CAT 950">
+                        <div class="card-body">
+                            <h3 class="card-title">Cargador Frontal CAT 950</h3>
+                            <p class="card-text">Versátil cargador frontal para manipulación de materiales y carga de camiones.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 3.0 m³</li>
+                                <li><strong>Potencia:</strong> 150 HP</li>
+                                <li><strong>Peso:</strong> 16 toneladas</li>
+                            </ul>
+                            <a href="maquinaria/detalle.html" class="btn btn-primary">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card equipment-card h-100">
+                        <img src="assets/images/maquinaria/rodillo-vibrocompactador.jpg" class="card-img-top" alt="Rodillo Vibrocompactador">
+                        <div class="card-body">
+                            <h3 class="card-title">Rodillo Vibrocompactador</h3>
+                            <p class="card-text">Equipo especializado para compactación de suelos en obras viales y civiles.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 10 toneladas</li>
+                                <li><strong>Potencia:</strong> 90 HP</li>
+                                <li><strong>Ancho rodillo:</strong> 2.1 m</li>
+                            </ul>
+                            <a href="maquinaria/detalle.html" class="btn btn-primary">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="maquinaria/" class="btn btn-primary">Ver todo el catálogo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros Resumen -->
+    <section class="py-5 bg-dark text-white" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-white">ETC Vallenas</h2>
+                    <p class="lead">Líderes en alquiler de maquinaria pesada en Cusco y sur del Perú</p>
+                    <p>Desde 2008, brindamos soluciones integrales con equipos de última generación y personal altamente capacitado. Nuestra misión es contribuir al desarrollo de proyectos de infraestructura, minería y construcción con estándares de calidad y seguridad.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-check-circle fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4>Calidad Garantizada</h4>
+                                    <p>Equipos en óptimo estado y mantenimiento preventivo constante</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-clock fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4>Disponibilidad 24/7</h4>
+                                    <p>Soporte técnico y atención permanente para emergencias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="empresa/sobre-nosotros.html" class="btn btn-primary mt-3">Conoce más sobre nosotros</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="assets/images/empresa/nuestra-flota.jpg" alt="Nuestra flota de maquinaria" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos Destacados -->
+    <section class="py-5" id="projects">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto text-center">
+                    <h2 class="section-title">Proyectos Realizados</h2>
+                    <p class="lead">Algunos de los proyectos en los que hemos participado</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card project-card h-100">
+                        <img src="assets/images/proyectos/proyecto-carretera.jpg" class="card-img-top" alt="Construcción de carretera">
+                        <div class="card-body">
+                            <h3 class="card-title">Construcción Carretera Interoceánica</h3>
+                            <p class="card-text">Participación con 15 equipos en el tramo Cusco-Puerto Maldonado.</p>
+                            <div class="project-meta">
+                                <span class="badge bg-primary">2023</span>
+                                <span class="badge bg-secondary">Vial</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-100">
+                        <img src="assets/images/proyectos/proyecto-mina.jpg" class="card-img-top" alt="Proyecto minero">
+                        <div class="card-body">
+                            <h3 class="card-title">Ampliación Mina Las Bambas</h3>
+                            <p class="card-text">Suministro de maquinaria pesada para movimiento de tierras.</p>
+                            <div class="project-meta">
+                                <span class="badge bg-primary">2022</span>
+                                <span class="badge bg-secondary">Minería</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card h-100">
+                        <img src="assets/images/proyectos/proyecto-edificio.jpg" class="card-img-top" alt="Construcción de edificio">
+                        <div class="card-body">
+                            <h3 class="card-title">Edificio Corporativo Cusco</h3>
+                            <p class="card-text">Excavación y movimiento de tierras para construcción de 15 pisos.</p>
+                            <div class="project-meta">
+                                <span class="badge bg-primary">2024</span>
+                                <span class="badge bg-secondary">Construcción</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="proyectos/index.html" class="btn btn-primary">Ver todos los proyectos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white" id="contact">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2>¿Necesitas maquinaria para tu proyecto?</h2>
+                    <p class="lead mb-0">Contáctanos y recibe asesoría especializada para elegir el equipo ideal</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="contacto/" class="btn btn-light btn-lg">Solicitar Cotización</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo-white.png" alt="ETC Vallenas" height="40">
+                    </div>
+                    <p>Empresa líder en alquiler de maquinaria pesada en Cusco, comprometida con la calidad y la excelencia en el servicio.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-links">
+                        <h5>Enlaces Rápidos</h5>
+                        <ul>
+                            <li><a href="servicios/index.html">Servicios</a></li>
+                            <li><a href="maquinaria/index.html">Maquinaria</a></li>
+                            <li><a href="proyectos/index.html">Proyectos</a></li>
+                            <li><a href="empresa/index.html">Empresa</a></li>
+                            <li><a href="contacto/index.html">Contacto</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-contact">
+                        <h5>Contacto</h5>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>Av. Principal 123, Cusco, Perú</p>
+                        <p><i class="fas fa-phone me-2"></i>+51 984 123 456</p>
+                        <p><i class="fas fa-envelope me-2"></i>info@etcvallenascusco.com</p>
+                        <div class="social-links mt-3">
+                            <a href="https://facebook.com/etcvallenas" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://instagram.com/etcvallenas" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://linkedin.com/company/etcvallenas" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://youtube.com/etcvallenas" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center mt-4 pt-3 border-top">
+                <p>&copy; 2025 ETC Vallenas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/scripts.min.js"></script>
+
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Remover overlay de carga cuando la página esté lista
+        window.addEventListener('load', function() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        });
+
+        // Animación de contadores
+        function animateCounter() {
+            const counters = document.querySelectorAll('[data-count]');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText.replace('+', '');
+                const increment = Math.ceil(target / speed);
+                
+                if (count < target) {
+                    counter.innerText = count + increment + '+';
+                    setTimeout(() => animateCounter(), 1);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        }
+
+        // Iniciar animación cuando los elementos estén en viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

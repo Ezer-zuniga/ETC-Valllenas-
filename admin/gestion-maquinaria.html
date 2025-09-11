@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de gestión de maquinaria de ETC Vallenas - Control y seguimiento de equipos">
+    <title>Gestión de Maquinaria | ETC Vallenas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+    
+    <!-- CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/admin.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Header -->
+    <header class="admin-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <button class="btn btn-sm btn-secondary me-2" id="sidebarToggle" aria-label="Alternar menú lateral" title="Alternar menú lateral">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <a class="navbar-brand" href="index.html">
+                    <img src="../assets/images/logo.png" alt="ETC Vallenas" height="30" class="d-inline-block align-text-top me-2">
+                    ETC Vallenas
+                </a>
+                
+                <div class="d-flex align-items-center ms-auto">
+                    <div class="dropdown me-3 d-none d-md-block">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge bg-danger notification-badge">3</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                            <h6 class="dropdown-header">Notificaciones</h6>
+                            <div class="notification-list">
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Mantenimiento programado</div>
+                                            <span class="small text-muted">Hace 5 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0 text-success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="small">Nuevo proyecto asignado</div>
+                                            <span class="small text-muted">Hace 15 minutos</span>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item text-center small" href="#">Ver todas las notificaciones</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                            <img src="../assets/images/usuarios/avatar1.jpg" width="32" height="32" class="rounded-circle me-2" alt="Avatar del usuario" title="Avatar del usuario">
+                            <span class="d-none d-md-inline">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../usuarios/perfil.html"><i class="fas fa-user me-2"></i>Perfil</a></li>
+                            <li><a class="dropdown-item" href="../usuarios/configuracion.html"><i class="fas fa-cog me-2"></i>Configuración</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../auth/logout.html"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-content">
+                <div class="sidebar-header p-3 border-bottom">
+                    <h5 class="mb-0">Panel de Administración</h5>
+                    <button class="btn-close btn-close-white d-lg-none close-sidebar" aria-label="Close"></button>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="gestion-maquinaria.html">
+                            <i class="fas fa-truck-monster me-2"></i>
+                            <span>Gestión de Maquinaria</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-servicios.html">
+                            <i class="fas fa-tools me-2"></i>
+                            <span>Gestión de Servicios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-proyectos.html">
+                            <i class="fas fa-project-diagram me-2"></i>
+                            <span>Gestión de Proyectos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gestion-usuarios.html">
+                            <i class="fas fa-users me-2"></i>
+                            <span>Gestión de Usuarios</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <span class="sidebar-heading px-3">Reportes</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            <span>Reportes de Ventas</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-file-invoice me-2"></i>
+                            <span>Reportes de Mantenimiento</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fas fa-chart-pie me-2"></i>
+                            <span>Estadísticas</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="h2 mb-0">Gestión de Maquinaria</h1>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nuevaMaquinariaModal">
+                            <i class="fas fa-plus me-2"></i>Nueva Maquinaria
+                        </button>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-light" title="Exportar a Excel">
+                                <i class="fas fa-file-excel me-2"></i>Excel
+                            </button>
+                            <button type="button" class="btn btn-light" title="Exportar a PDF">
+                                <i class="fas fa-file-pdf me-2"></i>PDF
+                            </button>
+                            <button type="button" class="btn btn-light" title="Imprimir lista">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-primary bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-primary mb-1">Total Maquinaria</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="42">42</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-tools text-primary opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-success bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-success mb-1">Disponible</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="28">28</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle text-success opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-warning bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-warning mb-1">En Mantenimiento</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="8">8</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-wrench text-warning opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="stat-card bg-danger bg-opacity-10">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <p class="text-danger mb-1">En Reparación</p>
+                                    <h3 class="fw-bold mb-0 counter-value" data-target="6">6</h3>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle text-danger opacity-50 fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form class="row g-3" id="filterForm">
+                            <div class="col-md-3">
+                                <label for="filtroTipo" class="form-label">Tipo</label>
+                                <select class="form-select select2" id="filtroTipo" data-filter="type">
+                                    <option value="">Todos los tipos</option>
+                                    <option value="excavadora">Excavadora</option>
+                                    <option value="cargador">Cargador Frontal</option>
+                                    <option value="volquete">Volquete</option>
+                                    <option value="compactador">Compactador</option>
+                                    <option value="grua">Grúa</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroEstado" class="form-label">Estado</label>
+                                <select class="form-select select2" id="filtroEstado" data-filter="status">
+                                    <option value="">Todos los estados</option>
+                                    <option value="disponible">Disponible</option>
+                                    <option value="alquilado">Alquilado</option>
+                                    <option value="mantenimiento">En Mantenimiento</option>
+                                    <option value="reparacion">En Reparación</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="filtroMarca" class="form-label">Marca</label>
+                                <select class="form-select select2" id="filtroMarca" data-filter="brand">
+                                    <option value="">Todas las marcas</option>
+                                    <option value="caterpillar">Caterpillar</option>
+                                    <option value="komatsu">Komatsu</option>
+                                    <option value="volvo">Volvo</option>
+                                    <option value="hitachi">Hitachi</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="searchInput" class="form-label">Buscar</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="searchInput" 
+                                           placeholder="Nombre, ID, modelo..." data-filter="search">
+                                    <button class="btn btn-outline-secondary" type="button" aria-label="Buscar maquinaria">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Equipment Table -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover datatable" id="equipmentTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Equipo</th>
+                                        <th>Tipo</th>
+                                        <th>Marca/Modelo</th>
+                                        <th>Estado</th>
+                                        <th>Ubicación</th>
+                                        <th>Horas de Uso</th>
+                                        <th>Último Mantenimiento</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>EQ001</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="assets/images/maquinaria/excavadora-cat.jpg" alt="Excavadora CAT 320" class="rounded me-2" width="50" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Excavadora Hidráulica</div>
+                                                    <small class="text-muted">Serie: CAT320D-1234</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Excavadora</td>
+                                        <td>
+                                            <div>Caterpillar</div>
+                                            <small class="text-muted">320D</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success">Disponible</span>
+                                        </td>
+                                        <td>Almacén Central</td>
+                                        <td>
+                                            <span class="fw-bold">1,250</span>
+                                            <small class="text-muted d-block">horas</small>
+                                        </td>
+                                        <td>
+                                            <small>15/08/2025</small>
+                                            <small class="text-muted d-block">Próximo: 15/10/2025</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar maquinaria" data-bs-toggle="modal" data-bs-target="#editarMaquinariaModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver historial">
+                                                    <i class="fas fa-history"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Programar mantenimiento">
+                                                    <i class="fas fa-calendar-check"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar maquinaria" data-action="delete" data-id="EQ001" data-type="maquinaria">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ002</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="assets/images/maquinaria/cargador-frontal.jpg" alt="Cargador Frontal 950" class="rounded me-2" width="50" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Cargador Frontal</div>
+                                                    <small class="text-muted">Serie: CAT950G-5678</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Cargador</td>
+                                        <td>
+                                            <div>Caterpillar</div>
+                                            <small class="text-muted">950G</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-primary">Alquilado</span>
+                                        </td>
+                                        <td>Proyecto Carretera Central</td>
+                                        <td>
+                                            <span class="fw-bold">2,340</span>
+                                            <small class="text-muted d-block">horas</small>
+                                        </td>
+                                        <td>
+                                            <small>01/09/2025</small>
+                                            <small class="text-muted d-block">Próximo: 01/11/2025</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar maquinaria" data-bs-toggle="modal" data-bs-target="#editarMaquinariaModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver historial">
+                                                    <i class="fas fa-history"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Programar mantenimiento">
+                                                    <i class="fas fa-calendar-check"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar maquinaria" data-action="delete" data-id="EQ002" data-type="maquinaria">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ003</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="assets/images/maquinaria/volquete.jpg" alt="Volquete CAT 740" class="rounded me-2" width="50" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Volquete</div>
+                                                    <small class="text-muted">Serie: CAT740B-9012</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Volquete</td>
+                                        <td>
+                                            <div>Caterpillar</div>
+                                            <small class="text-muted">740B</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-warning">En Mantenimiento</span>
+                                        </td>
+                                        <td>Taller Central</td>
+                                        <td>
+                                            <span class="fw-bold">3,560</span>
+                                            <small class="text-muted d-block">horas</small>
+                                        </td>
+                                        <td>
+                                            <small>En curso</small>
+                                            <small class="text-muted d-block">Finaliza: 10/09/2025</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar maquinaria" data-bs-toggle="modal" data-bs-target="#editarMaquinariaModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver historial">
+                                                    <i class="fas fa-history"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver detalles mantenimiento">
+                                                    <i class="fas fa-wrench"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar maquinaria" data-action="delete" data-id="EQ003" data-type="maquinaria">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>EQ004</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="assets/images/maquinaria/compactador.jpg" alt="Compactador de suelos" class="rounded me-2" width="50" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Compactador de Suelos</div>
+                                                    <small class="text-muted">Serie: CAT815F-3456</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Compactador</td>
+                                        <td>
+                                            <div>Caterpillar</div>
+                                            <small class="text-muted">815F</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-danger">En Reparación</span>
+                                        </td>
+                                        <td>Taller Especializado</td>
+                                        <td>
+                                            <span class="fw-bold">1,890</span>
+                                            <small class="text-muted d-block">horas</small>
+                                        </td>
+                                        <td>
+                                            <small>20/07/2025</small>
+                                            <small class="text-muted d-block">Avería motor</small>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-light" title="Editar maquinaria" data-bs-toggle="modal" data-bs-target="#editarMaquinariaModal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver historial">
+                                                    <i class="fas fa-history"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Ver reporte de avería">
+                                                    <i class="fas fa-file-medical-alt"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-sm btn-light" title="Eliminar maquinaria" data-action="delete" data-id="EQ004" data-type="maquinaria">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nueva Maquinaria Modal -->
+                <div class="modal fade" id="nuevaMaquinariaModal" tabindex="-1" aria-labelledby="nuevaMaquinariaModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="nuevaMaquinariaModalLabel">Nueva Maquinaria</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="formNuevaMaquinaria" class="row g-3" data-autosave>
+                                    <div class="col-md-6">
+                                        <label for="tipoMaquinaria" class="form-label">Tipo de Maquinaria</label>
+                                        <select class="form-select select2" id="tipoMaquinaria" name="tipo" required>
+                                            <option value="">Seleccionar tipo...</option>
+                                            <option value="excavadora">Excavadora</option>
+                                            <option value="cargador">Cargador Frontal</option>
+                                            <option value="volquete">Volquete</option>
+                                            <option value="compactador">Compactador</option>
+                                            <option value="grua">Grúa</option>
+                                            <option value="otros">Otros</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="marcaMaquinaria" class="form-label">Marca</label>
+                                        <select class="form-select select2" id="marcaMaquinaria" name="marca" required>
+                                            <option value="">Seleccionar marca...</option>
+                                            <option value="caterpillar">Caterpillar</option>
+                                            <option value="komatsu">Komatsu</option>
+                                            <option value="volvo">Volvo</option>
+                                            <option value="hitachi">Hitachi</option>
+                                            <option value="otros">Otra marca</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="modeloMaquinaria" class="form-label">Modelo</label>
+                                        <input type="text" class="form-control" id="modeloMaquinaria" name="modelo" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="serieMaquinaria" class="form-label">Número de Serie</label>
+                                        <input type="text" class="form-control" id="serieMaquinaria" name="serie" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="anioMaquinaria" class="form-label">Año de Fabricación</label>
+                                        <input type="number" class="form-control" id="anioMaquinaria" name="anio" min="2000" max="2030" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="estadoMaquinaria" class="form-label">Estado</label>
+                                        <select class="form-select select2" id="estadoMaquinaria" name="estado" required>
+                                            <option value="disponible">Disponible</option>
+                                            <option value="alquilado">Alquilado</option>
+                                            <option value="mantenimiento">En Mantenimiento</option>
+                                            <option value="reparacion">En Reparación</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="ubicacionMaquinaria" class="form-label">Ubicación</label>
+                                        <select class="form-select select2" id="ubicacionMaquinaria" name="ubicacion" required>
+                                            <option value="almacen_central">Almacén Central</option>
+                                            <option value="taller_central">Taller Central</option>
+                                            <option value="proyecto_actual">Proyecto Actual</option>
+                                            <option value="transito">En Tránsito</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="horasUsoMaquinaria" class="form-label">Horas de Uso</label>
+                                        <input type="number" class="form-control" id="horasUsoMaquinaria" name="horas_uso" min="0" step="1" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="fechaCompraMaquinaria" class="form-label">Fecha de Compra</label>
+                                        <input type="date" class="form-control" id="fechaCompraMaquinaria" name="fecha_compra" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="valorMaquinaria" class="form-label">Valor (S/)</label>
+                                        <input type="number" class="form-control" id="valorMaquinaria" name="valor" step="0.01" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="descripcionMaquinaria" class="form-label">Descripción y Características</label>
+                                        <textarea class="form-control" id="descripcionMaquinaria" name="descripcion" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="imagenMaquinaria" class="form-label">Imagen de la Maquinaria</label>
+                                        <input type="file" class="form-control" id="imagenMaquinaria" name="imagen" accept="image/*">
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" form="formNuevaMaquinaria" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Guardar Maquinaria
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delete Confirmation Modal -->
+                <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="deleteConfirmModalLabel">Confirmar Eliminación</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>¿Está seguro de eliminar esta maquinaria? Esta acción no se puede deshacer.</p>
+                                <div class="alert alert-danger">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    Esta acción eliminará todos los registros asociados a la maquinaria.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="button" class="btn btn-danger" id="confirmDelete">
+                                    <i class="fas fa-trash me-2"></i>Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

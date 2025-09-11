@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <link href="../assets/css/contact.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="description" content="Centro de soporte técnico de ETC Vallenas - Asistencia y mantenimiento de maquinaria">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Support Categories -->
+                <section class="mb-5">
+                    <h1 class="h2 mb-4">Centro de Soporte Técnico</h1>
+                    
+                    <div class="row g-4">
+                        <!-- Mantenimiento -->
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-primary mb-3">
+                                        <i class="fas fa-tools fa-2x" aria-hidden="true"></i>
+                                    </div>
+                                    <h2 class="h5 card-title">Mantenimiento Preventivo</h2>
+                                    <p class="card-text">Programa el mantenimiento de tu maquinaria para prevenir fallas y maximizar su vida útil.</p>
+                                    <a href="#" class="btn btn-outline-primary" aria-label="Ver detalles de mantenimiento preventivo">
+                                        Ver Detalles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reparaciones -->
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-primary mb-3">
+                                        <i class="fas fa-wrench fa-2x" aria-hidden="true"></i>
+                                    </div>
+                                    <h2 class="h5 card-title">Reparaciones</h2>
+                                    <p class="card-text">Servicio de reparación especializado para todo tipo de maquinaria pesada.</p>
+                                    <a href="#" class="btn btn-outline-primary" aria-label="Ver detalles de servicios de reparación">
+                                        Ver Detalles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Repuestos -->
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-primary mb-3">
+                                        <i class="fas fa-cogs fa-2x" aria-hidden="true"></i>
+                                    </div>
+                                    <h2 class="h5 card-title">Repuestos</h2>
+                                    <p class="card-text">Encuentra los repuestos originales que necesitas para tu maquinaria.</p>
+                                    <a href="#" class="btn btn-outline-primary" aria-label="Ver catálogo de repuestos">
+                                        Ver Catálogo <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Capacitación -->
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-primary mb-3">
+                                        <i class="fas fa-chalkboard-teacher fa-2x" aria-hidden="true"></i>
+                                    </div>
+                                    <h2 class="h5 card-title">Capacitación</h2>
+                                    <p class="card-text">Programas de capacitación para operadores y personal de mantenimiento.</p>
+                                    <a href="#" class="btn btn-outline-primary" aria-label="Ver programas de capacitación">
+                                        Ver Programas <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h3 mb-4">Preguntas Frecuentes</h2>
+                        
+                        <div class="accordion" id="faqAccordion">
+                            <!-- FAQ Item 1 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faq1">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#faqCollapse1" aria-expanded="true" 
+                                            aria-controls="faqCollapse1">
+                                        ¿Cuál es el tiempo de respuesta para emergencias?
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse1" class="accordion-collapse collapse show" 
+                                     aria-labelledby="faq1" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Nuestro equipo de soporte técnico está disponible 24/7 para emergencias. 
+                                        El tiempo de respuesta promedio es de 2 horas en zonas urbanas y 4 horas 
+                                        en zonas rurales.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 2 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faq2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#faqCollapse2" aria-expanded="false" 
+                                            aria-controls="faqCollapse2">
+                                        ¿Cómo programo un mantenimiento preventivo?
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse2" class="accordion-collapse collapse" 
+                                     aria-labelledby="faq2" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Puedes programar un mantenimiento preventivo a través de nuestro 
+                                        formulario en línea, llamando a nuestro centro de atención o 
+                                        contactando a tu asesor técnico asignado.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Item 3 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faq3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                            data-bs-target="#faqCollapse3" aria-expanded="false" 
+                                            aria-controls="faqCollapse3">
+                                        ¿Qué garantía ofrecen en las reparaciones?
+                                    </button>
+                                </h3>
+                                <div id="faqCollapse3" class="accordion-collapse collapse" 
+                                     aria-labelledby="faq3" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Todas nuestras reparaciones tienen una garantía de 6 meses o 1000 horas 
+                                        de uso, lo que ocurra primero. Esta garantía cubre defectos en la 
+                                        mano de obra y los repuestos utilizados.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <!-- Emergency Contact -->
+                <div class="card bg-primary text-white shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="h4 mb-3">Soporte de Emergencia 24/7</h2>
+                        <p class="mb-4">Línea directa para emergencias técnicas y averías.</p>
+                        <div class="d-grid">
+                            <a href="tel:+51984567890" class="btn btn-light">
+                                <i class="fas fa-phone me-2" aria-hidden="true"></i>+51 984 567 890
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Request Form -->
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="h4 mb-4">Solicitud de Soporte</h2>
+                        <form id="supportForm">
+                            <div class="mb-3">
+                                <label for="equipmentId" class="form-label">ID del Equipo</label>
+                                <input type="text" class="form-control" id="equipmentId" required
+                                       aria-label="Ingresa el ID del equipo">
+                            </div>
+                            <div class="mb-3">
+                                <label for="issueType" class="form-label">Tipo de Problema</label>
+                                <select class="form-select" id="issueType" required
+                                        aria-label="Selecciona el tipo de problema">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="mechanical">Mecánico</option>
+                                    <option value="electrical">Eléctrico</option>
+                                    <option value="hydraulic">Hidráulico</option>
+                                    <option value="electronic">Electrónico</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="urgency" class="form-label">Nivel de Urgencia</label>
+                                <select class="form-select" id="urgency" required
+                                        aria-label="Selecciona el nivel de urgencia">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="low">Bajo</option>
+                                    <option value="medium">Medio</option>
+                                    <option value="high">Alto</option>
+                                    <option value="critical">Crítico</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Descripción del Problema</label>
+                                <textarea class="form-control" id="description" rows="4" required
+                                          aria-label="Describe el problema"></textarea>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Enviar Solicitud
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+    <script>
+        // Cargar componentes
+        fetch('../includes/header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            });
+
+        fetch('../includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+
+        // Manejar envío del formulario de soporte
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Tu solicitud de soporte ha sido recibida. Un técnico se pondrá en contacto contigo pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

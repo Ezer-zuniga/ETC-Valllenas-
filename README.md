@@ -1,2 +1,3 @@
-# ETC-Valllenas-
-sistema web para la empresa etc vallenas 
+# ETC Vallenas Web
+
+Proyecto web estructurado con HTML, CSS, JS.

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="display-4">Contáctenos</h1>
+                    <p class="lead">Estamos aquí para responder sus consultas y brindarle el mejor servicio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active">Contacto</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-5">
+                            <h2 class="card-title mb-4">Envíenos un mensaje</h2>
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label">Nombre completo *</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="company" class="form-label">Empresa</label>
+                                        <input type="text" class="form-control" id="company">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Correo electrónico *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Teléfono *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="subject" class="form-label">Asunto *</label>
+                                        <select class="form-select" id="subject" required>
+                                            <option value="" selected disabled>Seleccione un asunto</option>
+                                            <option value="cotizacion">Solicitud de cotización</option>
+                                            <option value="alquiler">Alquiler de maquinaria</option>
+                                            <option value="mantenimiento">Servicio de mantenimiento</option>
+                                            <option value="repuestos">Venta de repuestos</option>
+                                            <option value="otros">Otros asuntos</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Mensaje *</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="privacy" required>
+                                            <label class="form-check-label" for="privacy">
+                                                He leído y acepto la <a href="#">política de privacidad</a>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mt-5 mt-lg-0">
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-body text-center p-4">
+                            <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <h3>Ubicación</h3>
+                            <p>Av. Industrial 123, Parque Industrial<br>Cusco, Perú</p>
+                            <a href="ubicacion.html" class="btn btn-outline-primary">Ver en mapa</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-body text-center p-4">
+                            <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                                <i class="fas fa-phone-alt fa-2x"></i>
+                            </div>
+                            <h3>Teléfonos</h3>
+                            <p class="mb-1"><strong>Ventas:</strong> +51 984 123 456</p>
+                            <p class="mb-1"><strong>Soporte:</strong> +51 984 987 654</p>
+                            <p><strong>Administración:</strong> +51 84 123 456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="contact-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                            <h3>Correos electrónicos</h3>
+                            <p class="mb-1"><strong>Ventas:</strong> ventas@etcvallenascusco.com</p>
+                            <p class="mb-1"><strong>Soporte:</strong> soporte@etcvallenascusco.com</p>
+                            <p><strong>General:</strong> info@etcvallenascusco.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Hours -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body text-center p-5">
+                            <h2 class="mb-4">Horario de Atención</h2>
+                            <div class="business-hours">
+                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                    <span>Lunes a Viernes:</span>
+                                    <strong>8:00 AM - 6:00 PM</strong>
+                                </div>
+                                <div class="d-flex justify-content-between py-2 border-bottom">
+                                    <span>Sábados:</span>
+                                    <strong>9:00 AM - 1:00 PM</strong>
+                                </div>
+                                <div class="d-flex justify-content-between py-2">
+                                    <span>Domingos:</span>
+                                    <strong>Cerrado</strong>
+                                </div>
+                            </div>
+                            <p class="mt-4">Para emergencias fuera de horario, contamos con servicio de guardia las 24 horas.</p>
+                            <a href="soporte.html" class="btn btn-primary mt-3">Soporte de emergencia</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <div id="scripts-container"></div>
+
+    <script>
+        // Cargar componentes reutilizables
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar header
+            fetch('../includes/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                });
+            
+            // Cargar footer
+            fetch('../includes/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+            
+            // Cargar scripts
+            fetch('../includes/scripts.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('scripts-container').innerHTML = data;
+                    
+                    // Form validation
+                    document.getElementById('contactForm').addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        
+                        // Simple validation
+                        const name = document.getElementById('name').value;
+                        const email = document.getElementById('email').value;
+                        const phone = document.getElementById('phone').value;
+                        const subject = document.getElementById('subject').value;
+                        const message = document.getElementById('message').value;
+                        
+                        if (name && email && phone && subject && message) {
+                            // Simulate form submission
+                            alert('¡Gracias por su mensaje! Nos pondremos en contacto con usted pronto.');
+                            this.reset();
+                        }
+                    });
+                });
+        });
+    </script>
+</body>
+</html>

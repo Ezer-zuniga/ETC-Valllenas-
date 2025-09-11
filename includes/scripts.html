@@ -1,0 +1,29 @@
+<!-- jQuery (necesario para Bootstrap's JavaScript plugins) -->
+<script src="/assets/js/jquery.min.js"></script>
+
+<!-- Bootstrap Bundle (incluye Popper) -->
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scripts personalizados -->
+<script src="/assets/js/custom.js"></script>
+
+<!-- Scripts de inicialización -->
+<script>
+    // Activar todos los tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Cargar componentes
+        loadComponent('header-container', '/includes/header.html');
+        loadComponent('footer-container', '/includes/footer.html');
+    });
+
+    // Activar todos los popovers
+    var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+        return new bootstrap.Popover(popoverTriggerEl)
+    });
+</script>

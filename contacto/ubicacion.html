@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicación - ETC Vallenas</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/custom.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/contact.css" rel="stylesheet">
+    <meta name="description" content="Encuentra nuestras oficinas y centros de operación en todo el Perú">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Main Content -->
+    <main class="container-fluid px-0">
+        <!-- Hero Section -->
+        <div class="bg-primary text-white py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4">Nuestras Ubicaciones</h1>
+                        <p class="lead">Encuentra nuestras oficinas y centros de operación en todo el Perú</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Locations Grid -->
+        <div class="container py-5">
+            <div class="row g-4">
+                <!-- Cusco -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="../assets/img/locations/cusco.jpg" class="card-img-top" alt="Oficina Cusco">
+                        <div class="card-body">
+                            <h2 class="h5 card-title">Cusco (Sede Principal)</h2>
+                            <p class="card-text">
+                                <i class="fas fa-map-marker-alt text-primary me-2" aria-hidden="true"></i>
+                                Av. La Cultura 1234, Cusco
+                            </p>
+                            <p class="card-text">
+                                <i class="fas fa-phone text-primary me-2" aria-hidden="true"></i>
+                                <a href="tel:+51984567890" class="text-decoration-none">+51 984 567 890</a>
+                            </p>
+                            <button class="btn btn-outline-primary" onclick="centerMap(-13.5319, -71.9675)" 
+                                    aria-label="Ver ubicación de la oficina de Cusco">
+                                Ver en Mapa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arequipa -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="../assets/img/locations/arequipa.jpg" class="card-img-top" alt="Oficina Arequipa">
+                        <div class="card-body">
+                            <h2 class="h5 card-title">Arequipa</h2>
+                            <p class="card-text">
+                                <i class="fas fa-map-marker-alt text-primary me-2" aria-hidden="true"></i>
+                                Av. Ejército 789, Arequipa
+                            </p>
+                            <p class="card-text">
+                                <i class="fas fa-phone text-primary me-2" aria-hidden="true"></i>
+                                <a href="tel:+51984567891" class="text-decoration-none">+51 984 567 891</a>
+                            </p>
+                            <button class="btn btn-outline-primary" onclick="centerMap(-16.4090, -71.5375)" 
+                                    aria-label="Ver ubicación de la oficina de Arequipa">
+                                Ver en Mapa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puno -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="../assets/img/locations/puno.jpg" class="card-img-top" alt="Oficina Puno">
+                        <div class="card-body">
+                            <h2 class="h5 card-title">Puno</h2>
+                            <p class="card-text">
+                                <i class="fas fa-map-marker-alt text-primary me-2" aria-hidden="true"></i>
+                                Jr. Lima 456, Puno
+                            </p>
+                            <p class="card-text">
+                                <i class="fas fa-phone text-primary me-2" aria-hidden="true"></i>
+                                <a href="tel:+51984567892" class="text-decoration-none">+51 984 567 892</a>
+                            </p>
+                            <button class="btn btn-outline-primary" onclick="centerMap(-15.8422, -70.0199)" 
+                                    aria-label="Ver ubicación de la oficina de Puno">
+                                Ver en Mapa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apurímac -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm">
+                        <img src="../assets/img/locations/apurimac.jpg" class="card-img-top" alt="Oficina Apurímac">
+                        <div class="card-body">
+                            <h2 class="h5 card-title">Apurímac</h2>
+                            <p class="card-text">
+                                <i class="fas fa-map-marker-alt text-primary me-2" aria-hidden="true"></i>
+                                Av. Díaz Bárcenas 123, Abancay
+                            </p>
+                            <p class="card-text">
+                                <i class="fas fa-phone text-primary me-2" aria-hidden="true"></i>
+                                <a href="tel:+51984567893" class="text-decoration-none">+51 984 567 893</a>
+                            </p>
+                            <button class="btn btn-outline-primary" onclick="centerMap(-13.6373, -72.8851)" 
+                                    aria-label="Ver ubicación de la oficina de Apurímac">
+                                Ver en Mapa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="container-fluid px-0">
+            <div id="map"></div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="h3 mb-4">Información Adicional</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 mb-4">Horarios de Atención</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-clock text-primary me-2" aria-hidden="true"></i>
+                                    <strong>Lunes a Viernes:</strong> 8:00 AM - 6:00 PM
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-clock text-primary me-2" aria-hidden="true"></i>
+                                    <strong>Sábado:</strong> 8:00 AM - 1:00 PM
+                                </li>
+                                <li>
+                                    <i class="fas fa-exclamation-circle text-primary me-2" aria-hidden="true"></i>
+                                    <strong>Emergencias:</strong> Disponible 24/7
+                                </li>
+                            </ul>
+
+                            <h3 class="h5 mb-4 mt-5">Medios de Contacto</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-envelope text-primary me-2" aria-hidden="true"></i>
+                                    Email: contacto@etcvallenas.com
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-phone text-primary me-2" aria-hidden="true"></i>
+                                    Central: +51 984 567 890
+                                </li>
+                                <li>
+                                    <i class="fas fa-headset text-primary me-2" aria-hidden="true"></i>
+                                    Soporte: +51 984 567 894
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <h2 class="h3 mb-4">Formulario de Contacto Rápido</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form id="quickContactForm">
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" required
+                                           aria-label="Ingresa tu nombre">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required
+                                           aria-label="Ingresa tu email">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="sede" class="form-label">Sede de Interés</label>
+                                    <select class="form-select" id="sede" required
+                                            aria-label="Selecciona la sede de tu interés">
+                                        <option value="">Seleccionar...</option>
+                                        <option value="cusco">Cusco</option>
+                                        <option value="arequipa">Arequipa</option>
+                                        <option value="puno">Puno</option>
+                                        <option value="apurimac">Apurímac</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mensaje" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="mensaje" rows="3" required
+                                              aria-label="Escribe tu mensaje"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Enviar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Cargar componentes
+        fetch('../includes/header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            });
+
+        fetch('../includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+
+        // Inicializar mapa
+        const map = L.map('map').setView([-13.5319, -71.9675], 6);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Agregar marcadores
+        const locations = [
+            {lat: -13.5319, lng: -71.9675, name: 'Cusco'},
+            {lat: -16.4090, lng: -71.5375, name: 'Arequipa'},
+            {lat: -15.8422, lng: -70.0199, name: 'Puno'},
+            {lat: -13.6373, lng: -72.8851, name: 'Apurímac'}
+        ];
+
+        locations.forEach(loc => {
+            L.marker([loc.lat, loc.lng])
+                .bindPopup(`<b>ETC Vallenas ${loc.name}</b>`)
+                .addTo(map);
+        });
+
+        function centerMap(lat, lng) {
+            map.setView([lat, lng], 15);
+        }
+
+        // Manejar envío del formulario
+        document.getElementById('quickContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por tu mensaje. Te contactaremos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

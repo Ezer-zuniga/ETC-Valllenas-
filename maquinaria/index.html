@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo completo de maquinaria pesada para alquiler. Excavadoras, cargadores frontales, volquetes y más equipos para construcción y minería en Cusco.">
+    <title>Catálogo de Maquinaria - ETC Vallenas</title>
+    <!-- Bootstrap CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Page Header -->
+    <section class="page-header bg-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto text-center">
+                    <h1 class="display-4">Nuestra Maquinaria</h1>
+                    <p class="lead">Equipos modernos y en perfecto estado para sus proyectos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="bg-light py-3">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                    <li class="breadcrumb-item active">Maquinaria</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Equipment Filters -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Filtrar Maquinaria</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="categoryFilter" class="form-label">Categoría</label>
+                                    <select class="form-select" id="categoryFilter" name="categoria" aria-label="Seleccionar categoría de maquinaria">
+                                        <option value="">Todas las categorías</option>
+                                        <option value="excavadoras">Excavadoras</option>
+                                        <option value="cargadores">Cargadores Frontales</option>
+                                        <option value="volquetes">Volquetes</option>
+                                        <option value="rodillos">Rodillos Compactadores</option>
+                                        <option value="mototraillas">Mototraillas</option>
+                                        <option value="otros">Otros Equipos</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="capacityFilter" class="form-label">Capacidad</label>
+                                    <select class="form-select" id="capacityFilter" name="capacidad" aria-label="Seleccionar capacidad de maquinaria">
+                                        <option value="">Todas las capacidades</option>
+                                        <option value="small">Pequeña (0-10 ton)</option>
+                                        <option value="medium">Mediana (10-30 ton)</option>
+                                        <option value="large">Grande (30-50 ton)</option>
+                                        <option value="xlarge">Extra Grande (+50 ton)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">&nbsp;</label>
+                                    <button class="btn btn-primary w-100" id="filterButton" aria-label="Aplicar filtros">
+                                        <i class="fas fa-filter me-2" aria-hidden="true"></i>Filtrar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Catalog -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="equipmentGrid">
+                <!-- Excavadoras -->
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="excavadoras" data-capacity="medium">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability" role="status" aria-label="Estado: Disponible">Disponible</div>
+                        <img src="../assets/images/maquinaria/excavadora-320.jpg" class="card-img-top" alt="Excavadora CAT 320 - Vista lateral mostrando la pluma y la cabina">
+                        <div class="card-body">
+                            <h3 class="card-title">Excavadora CAT 320</h3>
+                            <p class="card-text">Potente excavadora hidráulica ideal para movimiento de tierras y excavación.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 1.8 m³</li>
+                                <li><strong>Potencia:</strong> 125 HP</li>
+                                <li><strong>Peso:</strong> 20 toneladas</li>
+                                <li><strong>Año:</strong> 2022</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$120/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="excavadoras" data-capacity="large">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability">Disponible</div>
+                        <img src="../assets/images/maquinaria/excavadora-336.jpg" class="card-img-top" alt="Excavadora CAT 336">
+                        <div class="card-body">
+                            <h3 class="card-title">Excavadora CAT 336</h3>
+                            <p class="card-text">Excavadora de gran capacidad para trabajos pesados en minería y construcción.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 2.5 m³</li>
+                                <li><strong>Potencia:</strong> 300 HP</li>
+                                <li><strong>Peso:</strong> 36 toneladas</li>
+                                <li><strong>Año:</strong> 2021</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$180/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cargadores Frontales -->
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="cargadores" data-capacity="medium">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability">En Mantenimiento</div>
+                        <img src="../assets/images/maquinaria/cargador-frontal-950.jpg" class="card-img-top" alt="Cargador Frontal CAT 950">
+                        <div class="card-body">
+                            <h3 class="card-title">Cargador Frontal CAT 950</h3>
+                            <p class="card-text">Versátil cargador frontal para manipulación de materiales y carga de camiones.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 3.0 m³</li>
+                                <li><strong>Potencia:</strong> 150 HP</li>
+                                <li><strong>Peso:</strong> 16 toneladas</li>
+                                <li><strong>Año:</strong> 2020</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$100/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="cargadores" data-capacity="large">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability">Disponible</div>
+                        <img src="../assets/images/maquinaria/cargador-frontal-966.jpg" class="card-img-top" alt="Cargador Frontal CAT 966">
+                        <div class="card-body">
+                            <h3 class="card-title">Cargador Frontal CAT 966</h3>
+                            <p class="card-text">Cargador frontal de alto rendimiento para operaciones intensivas.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 4.5 m³</li>
+                                <li><strong>Potencia:</strong> 250 HP</li>
+                                <li><strong>Peso:</strong> 25 toneladas</li>
+                                <li><strong>Año:</strong> 2023</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$150/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Volquetes -->
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="volquetes" data-capacity="large">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability">Disponible</div>
+                        <img src="../assets/images/maquinaria/volquete-40-ton.jpg" class="card-img-top" alt="Volquete 40 Ton">
+                        <div class="card-body">
+                            <h3 class="card-title">Volquete CAT 740</h3>
+                            <p class="card-text">Volquete articulado para transporte de materiales en condiciones difíciles.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 40 toneladas</li>
+                                <li><strong>Potencia:</strong> 450 HP</li>
+                                <li><strong>Peso:</strong> 30 toneladas</li>
+                                <li><strong>Año:</strong> 2022</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$200/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rodillos -->
+                <div class="col-md-6 col-lg-4 equipment-item" data-category="rodillos" data-capacity="small">
+                    <div class="card equipment-card h-100">
+                        <div class="badge-availability">Disponible</div>
+                        <img src="../assets/images/maquinaria/rodillo-vibrocompactador.jpg" class="card-img-top" alt="Rodillo Vibrocompactador">
+                        <div class="card-body">
+                            <h3 class="card-title">Rodillo Vibrocompactador</h3>
+                            <p class="card-text">Equipo especializado para compactación de suelos en obras viales y civiles.</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Capacidad:</strong> 10 toneladas</li>
+                                <li><strong>Potencia:</strong> 90 HP</li>
+                                <li><strong>Ancho rodillo:</strong> 2.1 m</li>
+                                <li><strong>Año:</strong> 2021</li>
+                            </ul>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 text-primary">$80/hora</span>
+                                <a href="detalle.html" class="btn btn-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <nav aria-label="Navegación de páginas de maquinaria" class="mt-5">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true" aria-label="Ir a página anterior">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            <span>Anterior</span>
+                        </a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="#" aria-label="Página actual, página 1">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" aria-label="Ir a página 2">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" aria-label="Ir a página 3">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" aria-label="Ir a página siguiente">
+                            <span>Siguiente</span>
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Rental Process -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto text-center">
+                    <h2 class="section-title">Proceso de Alquiler</h2>
+                    <p class="lead">Cómo alquilar nuestra maquinaria en 4 simples pasos</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-step text-center">
+                        <div class="process-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                            <i class="fas fa-clipboard-list fa-2x"></i>
+                        </div>
+                        <h4>1. Solicitud</h4>
+                        <p>Complete el formulario de contacto o llámenos directamente</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-step text-center">
+                        <div class="process-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                            <i class="fas fa-handshake fa-2x"></i>
+                        </div>
+                        <h4>2. Cotización</h4>
+                        <p>Le enviamos una cotización detallada según sus necesidades</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-step text-center">
+                        <div class="process-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                            <i class="fas fa-file-contract fa-2x"></i>
+                        </div>
+                        <h4>3. Contrato</h4>
+                        <p>Firmamos el contrato y coordinamos la logística de entrega</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-step text-center">
+                        <div class="process-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                            <i class="fas fa-truck-loading fa-2x"></i>
+                        </div>
+                        <h4>4. Entrega</h4>
+                        <p>Entregamos el equipo en su obra con operador si lo requiere</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Scripts -->
+    <div id="scripts-container"></div>
+
+    <script>
+        // Cargar componentes reutilizables
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar header
+            fetch('../includes/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                });
+            
+            // Cargar footer
+            fetch('../includes/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+            
+            // Cargar scripts
+            fetch('../includes/scripts.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('scripts-container').innerHTML = data;
+                });
+            
+            // Filtrado de equipos
+            document.getElementById('filterButton').addEventListener('click', function() {
+                const category = document.getElementById('categoryFilter').value;
+                const capacity = document.getElementById('capacityFilter').value;
+                
+                const equipmentItems = document.querySelectorAll('.equipment-item');
+                
+                equipmentItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    const itemCapacity = item.getAttribute('data-capacity');
+                    
+                    const categoryMatch = !category || itemCategory === category;
+                    const capacityMatch = !capacity || itemCapacity === capacity;
+                    
+                    if (categoryMatch && capacityMatch) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

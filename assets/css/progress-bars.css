@@ -1,0 +1,32 @@
+/* Clases para las barras de progreso */
+.progress-75 {
+    width: 75%;
+}
+
+.progress-60 {
+    width: 60%;
+}
+
+.progress-30 {
+    width: 30%;
+}
+
+/* Estilos adicionales para las barras de progreso */
+.progress-slim {
+    height: 0.5rem;
+}
+
+.progress {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 0.25rem;
+}
+
+.progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    font-size: 0.75rem;
+    transition: width 0.6s ease;
+}
